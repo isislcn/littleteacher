@@ -14,7 +14,7 @@ export function LessonCard({ href, mark, tint, name, what, status, done, locked 
     <>
       <span className="lesson-card__tile" style={{ background: tint }} aria-hidden="true">{mark}</span>
       <span className="lesson-card__name">{name}</span>
-      <span className="lesson-card__what">{what}</span>
+      {what && <span className="lesson-card__what">{what}</span>}
       <span className={`lesson-card__status ${done ? 'is-done' : ''}`}>{status}</span>
     </>
   );

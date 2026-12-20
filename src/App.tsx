@@ -16,11 +16,14 @@ import { Library } from './screens/Library';
 import { MakeTeacher } from './screens/MakeTeacher';
 import { Weeks } from './screens/Weeks';
 import { useStore } from './state/store';
+import { usePhone } from './state/usePhone';
+import { PhoneNav } from './components/PhoneNav';
 
 export function App() {
   const route = useRoute();
   const { state } = useStore();
   const { settings, created } = state.save;
+  const phone = usePhone();
 
   useEffect(() => {
     initSpeech();
@@ -51,6 +54,7 @@ export function App() {
   return (
     <>
       <div className="fade" key={JSON.stringify(route)}>{screen}</div>
+      {phone && created && ['hub', 'homework', 'board', 'library', 'weeks'].includes(route.name) && <PhoneNav current={route.name} />}
       <Rewards />
       {created && state.petArrived && <PetDialog />}
     </>

@@ -60,7 +60,28 @@ then match the mockups and spec. Tick, change or strike anything below for round
 25. **Word Garden** asks 3 "What is this?" questions after teaching all 5 words (not 5) to keep
     sessions around 10–15 minutes.
 
-## E. Left for round 2 (not built)
+## E. Phone version (added in round 1b)
+26. **Phones (up to 760 px wide) get their own layout.** Each screen fits without scrolling on an
+    iPhone-size screen (390×844) and on a small iPhone SE (375×667). The only exception is the
+    grown-up Sound tab on the SE, which scrolls slightly.
+27. **Bottom bar on phones:** Class · Homework · Board · Library · Weeks. Lessons and "Make your
+    teacher" hide it so the child can focus.
+28. **Long flows become steps on phones:**
+    - Make your teacher: name → skin → hair style → hair colour → extras, with the preview always on top.
+    - Sound Shop: sort one word card at a time.
+    - Say Hello: shows only the latest two lines of the chat.
+    - Homework: choose a piece → read it and tap the mistakes → sticker → two stars → wish → give back.
+    - Notice board: tabs (Board / Stickers / Classroom), 4 notes per page; tap a note to open it with its tools.
+    - All weeks: one week per screen with arrows. Grown-up area: tabs.
+29. **Lesson sidebar** (steps and teacher tip) is hidden on phones; the progress dots stay.
+30. **"For grown-ups"** is a small person icon at the top of the phone hub.
+31. **Known gaps:** turning a phone sideways crosses into the tablet layout and resets a half-done
+    homework marking. Phone landscape scrolls. The notice-board archive album is desktop/tablet only.
+
+## F. Favicon
+32. **Blackboard favicon:** wooden frame, green board, chalk "Aa" (white A, yellow a), chalk on the ledge.
+
+## G. Left for round 2 (not built)
 - Real illustrations for words and story pages (only simple line icons now).
 - Voice recording (see 5). Drag-and-drop pins (see 22).
 - Free-text "two stars and a wish" for grown-ups marking the child's work.

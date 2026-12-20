@@ -9,6 +9,7 @@ import type { Fact } from '../../content/types';
 import { teacherTitle, useToday } from '../../state/derived';
 import { useStore } from '../../state/store';
 import type { LessonProps } from './Lesson';
+import { usePhone } from '../../state/usePhone';
 
 interface Said { speaker: string; text: string }
 
@@ -24,6 +25,7 @@ export function SayHello({ topic, onDone, setStep }: LessonProps) {
   const fact = useMemo<Fact | null>(() => (topic.facts?.length && Math.random() < 0.2 ? topic.facts[Math.floor(Math.random() * topic.facts.length)] : null), [topic]);
   const [factStage, setFactStage] = useState<'none' | 'ask' | 'thanked'>('none');
   const endRef = useRef<HTMLDivElement>(null);
+  const phone = usePhone();
 
   const said: Said[] = turns.slice(0, i + 1).flatMap((t, k) =>
     t.speaker === 'teacher' ? (chosen[k] !== undefined ? [{ speaker: 'teacher', text: chosen[k] }] : []) : t.line ? [{ speaker: t.speaker, text: t.line }] : [],
@@ -62,10 +64,11 @@ export function SayHello({ topic, onDone, setStep }: LessonProps) {
         <b>{topic.sayHello.setting}</b> <SpeakButton text={topic.sayHello.setting} small label="" ariaLabel={`Hear: ${topic.sayHello.setting}`} />
       </p>
       <div className="chat__log" aria-live="polite">
-        {said.map((s, k) => {
+        {phone && said.length > 2 && <p className="small muted">…</p>}
+        {(phone ? said.slice(-2) : said).map((s) => {
           if (s.speaker === 'teacher') {
             return (
-              <Bubble key={k} side="right" who={teacherTitle(teacher.name)} face={<Avatar look={teacher} size={68} />} tint="#E3EEDF">
+              <Bubble key={`${s.speaker}-${s.text}`} side="right" who={teacherTitle(teacher.name)} face={<Avatar look={teacher} size={68} />} tint="#E3EEDF">
                 “{s.text}” <SpeakButton text={s.text} small label="" />
               </Bubble>
             );
@@ -73,7 +76,7 @@ export function SayHello({ topic, onDone, setStep }: LessonProps) {
           const st = studentById(s.speaker)!;
           const shy = moods[st.id] === 'shy';
           return (
-            <Bubble key={k} who={`${st.name}${shy ? ' (quietly)' : ''}`} face={<StudentFace student={st} mood={moods[st.id]} size={68} />} tint="#E6F0F6">
+            <Bubble key={`${s.speaker}-${s.text}`} who={`${st.name}${shy ? ' (quietly)' : ''}`} face={<StudentFace student={st} mood={moods[st.id]} size={68} />} tint="#E6F0F6">
               <span className={shy ? 'quiet' : ''}>“{s.text}”</span> <SpeakButton text={s.text} small label="" quiet={shy} />
             </Bubble>
           );

@@ -8,7 +8,7 @@ import { StudentFace } from './StudentFace';
 
 /** Builds a picture for a page from the words in it: icons for known nouns, faces for students. */
 function Scene({ picture, text }: { picture?: string; text: string }) {
-  if (picture && (hasIcon(picture) || /[./]/.test(picture))) return <Picture id={picture} size={180} color="#2E4A3D" />;
+  if (picture && (hasIcon(picture) || /[./]/.test(picture))) return <Picture id={picture} size={140} color="#2E4A3D" />;
   const tokens: string[] = text.toLowerCase().match(/\p{L}+/gu) ?? [];
   const icons: string[] = [];
   for (const tk of tokens) {
@@ -21,7 +21,7 @@ function Scene({ picture, text }: { picture?: string; text: string }) {
   if (!items.length) return <Icon name="book" size={120} color="#2E4A3D" />;
   return (
     <div className="scene" aria-hidden="true">
-      {items.map((it, n) => ('k' in it ? <StudentFace key={n} student={it.k} mood="happy" size={100} /> : <Icon key={n} name={it.i} size={100} color="#2E4A3D" />))}
+      {items.map((it, n) => ('k' in it ? <StudentFace key={n} student={it.k} mood="happy" size={80} /> : <Icon key={n} name={it.i} size={80} color="#2E4A3D" />))}
     </div>
   );
 }

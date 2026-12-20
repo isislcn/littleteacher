@@ -7,6 +7,7 @@ import { clearBlobs, getBlob } from '../storage/idb';
 import { SAVE_KEY } from '../game/save';
 import { useStore } from '../state/store';
 import { go } from '../router';
+import { usePhone } from '../state/usePhone';
 
 const NUMS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 let unlockedThisVisit = false;
@@ -71,20 +72,30 @@ function GrownUpArea() {
     if (s.volume !== undefined) setChimeVolume(s.volume);
   };
 
+  const phone = usePhone();
+  const [tab, setTab] = useState(0);
+  const show = (n: number) => !phone || tab === n;
   return (
     <main className="screen grownups">
       <TopBar title="For grown-ups" />
+      {phone && (
+        <div className="tabs" role="tablist">
+          {['Homework', 'Sound', 'Privacy', 'Reset'].map((t, n) => (
+            <button key={t} type="button" role="tab" aria-selected={tab === n} className={`chip ${tab === n ? 'is-on' : ''}`} onClick={() => setTab(n)}>{t}</button>
+          ))}
+        </div>
+      )}
 
-      <section className="panel">
+      {show(0) && <section className="panel">
         <h2 className="h-md">Your child’s homework</h2>
         {own.length === 0 ? (
           <p className="muted">Nothing handed in yet. Homework is optional, one small task each week.</p>
         ) : (
           own.map((t) => <OwnMark key={t.id} topicId={t.id} title={t.title} prompt={t.homework.childPrompt.prompt} />)
         )}
-      </section>
+      </section>}
 
-      <section className="panel">
+      {show(1) && <section className="panel">
         <h2 className="h-md">Sound</h2>
         {speechAvailable() ? (
           <div className="field">
@@ -110,9 +121,9 @@ function GrownUpArea() {
           <input type="checkbox" checked={!!save.settings.reducedMotion} onChange={(e) => set({ reducedMotion: e.target.checked })} />
           Turn off all movement
         </label>
-      </section>
+      </section>}
 
-      <section className="panel">
+      {show(2) && <section className="panel">
         <h2 className="h-md">Privacy</h2>
         <ul className="plain">
           <li>No accounts, ads, analytics or trackers. The game makes no requests to other websites.</li>
@@ -121,9 +132,9 @@ function GrownUpArea() {
           <li>Your child is asked for a first name or nickname only; numbers and symbols can’t be typed in.</li>
         </ul>
         <p className="small muted">Weeks played: {save.weeksPlayed.length} · Topic stickers: {save.stickers.length} · Pins: {save.pins.length}</p>
-      </section>
+      </section>}
 
-      <section className="panel panel--warn">
+      {show(3) && <section className="panel panel--warn">
         <h2 className="h-md">Start again</h2>
         <p>This removes the teacher, stickers, pins and homework from this device.</p>
         {!confirmReset ? (
@@ -145,7 +156,7 @@ function GrownUpArea() {
             <button type="button" className="btn btn--outline" onClick={() => setConfirmReset(false)}>Keep it</button>
           </div>
         )}
-      </section>
+      </section>}
     </main>
   );
 }
@@ -155,6 +166,7 @@ function OwnMark({ topicId, title, prompt }: { topicId: string; title: string; p
   const work = state.save.ownHomework[topicId];
   const [img, setImg] = useState<string>();
   const [justMarked, setJustMarked] = useState(false);
+  const phone = usePhone();
   useEffect(() => {
     let url: string | undefined;
     if (work.drawingKey) getBlob(work.drawingKey).then((b) => { if (b) { url = URL.createObjectURL(b); setImg(url); } }).catch(() => undefined);
@@ -172,6 +184,7 @@ function OwnMark({ topicId, title, prompt }: { topicId: string; title: string; p
         <p className="saved">Marked. Your child will see it in their homework tray.</p>
       ) : (
         <MarkTools
+          stepped={phone}
           initial={work.mark}
           starOptions={['You worked so hard on this.', 'I love your ideas!', 'Great spelling!', 'Beautiful neat work.', 'You used new words from this week.']}
           wishOptions={['Next time, add one more sentence.', 'Next time, try a capital letter at the start.', 'Next time, read it aloud to check.', 'Next time, add a colour or a label.']}

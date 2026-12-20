@@ -9,6 +9,7 @@ import { shuffle } from '../../game/random';
 import { speak } from '../../audio/speech';
 import { useToday } from '../../state/derived';
 import type { LessonProps } from './Lesson';
+import { usePhone } from '../../state/usePhone';
 
 type Phase = 'hear' | 'say' | 'match' | 'ask';
 
@@ -26,6 +27,7 @@ export function WordGarden({ topic, onDone, setStep }: LessonProps) {
   const [qi, setQi] = useState(0);
   const [thanks, setThanks] = useState(false);
   const word = words[wi];
+  const pic = usePhone() ? 110 : 150;
   const questions = useMemo(() => shuffle(words, Math.random).slice(0, Math.min(3, words.length)), [words]);
   const askers = useMemo(() => shuffle(STUDENTS, Math.random), []);
   const matchOpts = useMemo(() => optionsFor(word, words), [word, words]);
@@ -42,7 +44,7 @@ export function WordGarden({ topic, onDone, setStep }: LessonProps) {
         <Bubble who={asker.name} face={<StudentFace student={asker} mood={thanks ? 'proud' : moods[asker.id]} size={68} />} tint="#E6F0F6">
           {thanks ? '“Thank you, Teacher!”' : '“What is this?”'} <SpeakButton text={thanks ? 'Thank you, Teacher!' : 'What is this?'} small label="" />
         </Bubble>
-        <div className="garden__picture"><Picture id={q.picture} size={150} color="#2E4A3D" label="A picture" /></div>
+        <div className="garden__picture"><Picture id={q.picture} size={pic} color="#2E4A3D" label="A picture" /></div>
         {!thanks ? (
           <>
             <p className="h-sm board-green">Tap the word, then say it out loud.</p>
@@ -88,7 +90,7 @@ export function WordGarden({ topic, onDone, setStep }: LessonProps) {
       <p className="muted">Word {wi + 1} of {words.length}</p>
       {phase !== 'match' && (
         <div className="garden__card">
-          <Picture id={word.picture} size={150} color="#2E4A3D" label={word.word} />
+          <Picture id={word.picture} size={pic} color="#2E4A3D" label={word.word} />
           <div className="garden__word">{word.word}</div>
           {word.sentence && <p className="garden__sentence">{word.sentence}</p>}
           <SpeakButton text={word.sentence ? `${word.word}. ${word.sentence}` : word.word} />

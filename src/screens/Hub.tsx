@@ -12,11 +12,13 @@ import { DECORATION_LABELS, isLessonOpen, kindMomentsFor, lessonsDone, STORY_NEE
 import { href } from '../router';
 import { greeting, LESSON_META, teacherTitle, useToday } from '../state/derived';
 import { useStore } from '../state/store';
+import { usePhone } from '../state/usePhone';
 
 export function Hub() {
   const { state } = useStore();
   const { save } = state;
   const { now, week, current, moods } = useToday();
+  const phone = usePhone();
   const name = save.teacher.name;
   const kindCount = kindMomentsFor(save, week);
   const pins = save.pins.filter((p) => !p.archived).slice(-2).reverse();
@@ -29,6 +31,54 @@ export function Hub() {
   const waiting =
     current.homework.studentWork.filter((_, i) => !save.marks[`${current.id}:${i}`]).length +
     (save.ownHomework[current.id] ? 0 : 1);
+
+  if (phone) {
+    return (
+      <main className="screen hub hub--phone">
+        <header className="hub__header">
+          <a className="hub__me" href={href('teacher')} aria-label="Change how your teacher looks">
+            <Avatar look={save.teacher} size={48} />
+            <span>
+              <span className="h-md hub__class">{name ? `${teacherTitle(name)}’s Class` : 'Our Class'}</span>
+              <span className="small muted"><Icon name="heart" size={16} color="#E07A5F" /> {kindCount} kind {kindCount === 1 ? 'moment' : 'moments'} this week</span>
+            </span>
+          </a>
+          <a className="icon-btn" href={href('grown-ups')} aria-label="For grown-ups"><Icon name="grownup" size={22} /></a>
+        </header>
+        <Blackboard ledge={false} className="blackboard--slim">
+          <div className="topic-board__kicker">{current.kind === 'seasonal' ? 'Seasonal topic' : 'This week’s topic'}</div>
+          <h2 className="topic-board__title">{current.title}</h2>
+          <p className="topic-board__line">
+            Sound: <b className="chalk-accent">{current.soundShop.sound}</b>
+            {current.blackboard?.phrase && <> · <SpeakButton text={current.blackboard.phrase} onChalk small label="Today’s phrase" /></>}
+          </p>
+        </Blackboard>
+        <div className="lesson-grid lesson-grid--phone">
+          {LESSON_IDS.map((id) => {
+            const meta = LESSON_META[id];
+            const open = isLessonOpen(save, current.id, id);
+            const isDone = done.includes(id);
+            return (
+              <LessonCard key={id} href={open ? href('lesson', current.id, id) : undefined} mark={meta.mark(current)} tint={meta.tint} name={meta.name} what=""
+                status={isDone ? 'Done — lovely!' : open ? 'Ready' : `After ${STORY_NEEDS} lessons`} done={isDone} locked={!open} />
+            );
+          })}
+        </div>
+        <section className="class-strip" aria-label="Your students">
+          {STUDENTS.map((s) => (
+            <div key={s.id} className="kid">
+              <StudentFace student={s} mood={moods[s.id]} size={46} />
+              <span className="kid__name">{s.name}</span>
+            </div>
+          ))}
+          {save.pet && (
+            <div className="kid"><Icon name="pet" size={40} color="#7A4B2A" /><span className="kid__name">{save.pet.name}</span></div>
+          )}
+          {save.decorations.map((d) => <div key={d} className="kid"><Icon name={d} size={40} color="#5E8C5B" label={DECORATION_LABELS[d]} /></div>)}
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="screen hub">

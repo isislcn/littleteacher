@@ -8,11 +8,13 @@ import { StudentFace } from '../components/StudentFace';
 import { TopBar } from '../components/TopBar';
 import { studentById } from '../content/loader';
 import type { StudentWork, Topic } from '../content/types';
+import type { Mark } from '../game/save';
 import { chime } from '../audio/chime';
 import { speak } from '../audio/speech';
 import { getBlob, putBlob } from '../storage/idb';
 import { useToday } from '../state/derived';
 import { useStore } from '../state/store';
+import { usePhone } from '../state/usePhone';
 
 type Sel = { kind: 'student'; topic: Topic; index: number } | { kind: 'mine'; topic: Topic };
 const TASK: Record<StudentWork['type'], string> = { write: 'Writing', draw: 'Drawing', wordHunt: 'Word hunt' };
@@ -37,7 +39,54 @@ export function Homework({ topicId }: { topicId?: string }) {
   const [sel, setSel] = useState<Sel | null>(() => firstOpen(focus));
   const items: Sel[] = list.flatMap((t) => [...t.homework.studentWork.map((_, i) => ({ kind: 'student' as const, topic: t, index: i })), { kind: 'mine' as const, topic: t }]);
   const waiting = items.filter((it) => (it.kind === 'student' ? !state.save.marks[`${it.topic.id}:${it.index}`] : !state.save.ownHomework[it.topic.id])).length;
+  const phone = usePhone();
+  const [opened, setOpened] = useState(false);
+  const [weekIdx, setWeekIdx] = useState(() => Math.max(0, list.findIndex((t) => t.id === focus?.id)));
   const same = (a: Sel | null, b: Sel) => !!a && a.kind === b.kind && a.topic.id === b.topic.id && (a.kind === 'mine' || a.index === (b as { index: number }).index);
+
+  if (phone) {
+    if (opened && sel) {
+      return (
+        <main className="screen homework homework--phone">
+          <TopBar title={sel.kind === 'mine' ? 'My homework' : studentById(sel.topic.homework.studentWork[sel.index].student)?.name ?? 'Homework'} backLabel="All homework" onBack={() => setOpened(false)} />
+          <div className="homework__phone-body">
+            {sel.kind === 'student' ? <MarkStudent key={`${sel.topic.id}:${sel.index}`} topic={sel.topic} index={sel.index} phone onDone={() => setOpened(false)} /> : <MyHomework key={sel.topic.id} topic={sel.topic} />}
+          </div>
+        </main>
+      );
+    }
+    const t = list[Math.min(weekIdx, list.length - 1)];
+    return (
+      <main className="screen homework homework--phone">
+        <TopBar title="Homework tray" right={<span className="small muted">{waiting ? `${waiting} to look at` : 'All done!'}</span>} />
+        {t && (
+          <>
+            <div className="week-switch">
+              <button type="button" className="icon-btn" aria-label="Newer week" disabled={weekIdx === 0} onClick={() => setWeekIdx(weekIdx - 1)}><Icon name="back" size={20} /></button>
+              <span className="h-sm">{t.title}</span>
+              <button type="button" className="icon-btn" aria-label="Older week" disabled={weekIdx >= list.length - 1} onClick={() => setWeekIdx(weekIdx + 1)}><Icon name="next" size={20} /></button>
+            </div>
+            <div className="tray tray--phone">
+              {[...t.homework.studentWork.map((_, i) => ({ kind: 'student' as const, topic: t, index: i })), { kind: 'mine' as const, topic: t }].map((it) => {
+                const w = it.kind === 'student' ? t.homework.studentWork[it.index] : null;
+                const s = w ? studentById(w.student) : undefined;
+                const status = w
+                  ? state.save.marks[`${t.id}:${(it as { index: number }).index}`] ? 'Marked — thank you!' : TASK[w.type]
+                  : state.save.ownHomework[t.id] ? (state.save.ownHomework[t.id].mark ? 'Marked by a grown-up' : 'Handed in') : 'Optional';
+                return (
+                  <button key={w ? (it as { index: number }).index : 'mine'} type="button" className="tray__item" onClick={() => { setSel(it); setOpened(true); }}>
+                    {s ? <StudentFace student={s} size={44} /> : <Avatar look={state.save.teacher} size={44} />}
+                    <span><b>{s ? s.name : 'My homework'}</b><br /><span className="small muted">{status}</span></span>
+                    <Icon name="next" size={20} />
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </main>
+    );
+  }
 
   return (
     <main className="screen homework">
@@ -73,7 +122,8 @@ export function Homework({ topicId }: { topicId?: string }) {
   );
 }
 
-function MarkStudent({ topic, index }: { topic: Topic; index: number }) {
+function MarkStudent({ topic, index, phone, onDone }: { topic: Topic; index: number; phone?: boolean; onDone?: () => void }) {
+  const [marking, setMarking] = useState(false);
   const { state, dispatch } = useStore();
   const w = topic.homework.studentWork[index];
   const s = studentById(w.student);
@@ -111,8 +161,7 @@ function MarkStudent({ topic, index }: { topic: Topic; index: number }) {
   ];
   const wishOptions = [...fixes.filter((f) => !f.right.startsWith('(')).map((f) => `Next time, try “${f.right}”.`), ...(w.type === 'wordHunt' ? ['Next time, say each word out loud.'] : ['Next time, add one more sentence.'])];
 
-  return (
-    <section className="homework__main">
+  const paper = (
       <article className={`paper ${w.type === 'write' ? 'paper--lined' : ''}`} style={{ background: TINT[w.type] }}>
         <div className="paper__head">
           {s && <StudentFace student={s} size={44} mood={mark ? 'proud' : 'happy'} />}
@@ -136,6 +185,63 @@ function MarkStudent({ topic, index }: { topic: Topic; index: number }) {
           </div>
         )}
       </article>
+  );
+  const pinBtn = (
+    <button
+            type="button"
+            className="btn btn--outline btn--big"
+            disabled={pinned}
+            onClick={() =>
+              dispatch({
+                type: 'pin',
+                pin: { id: pinId, kind: w.type === 'draw' ? 'drawing' : w.type === 'wordHunt' ? 'wordHunt' : 'homework', text: correctedLines(w).slice(0, 2).join(w.type === 'wordHunt' ? ', ' : ' '), by: name, tint: TINT[w.type], createdAt: new Date().toISOString() },
+              })
+            }
+          >
+            {pinned ? 'Pinned on the notice board' : 'Pin to the notice board'}
+          </button>
+  );
+  const give = (m: Mark) => {
+              dispatch({ type: 'mark', key, topicId: topic.id, mark: m });
+              dispatch({ type: 'kind' });
+              chime();
+              setGiven(true);
+  };
+
+  if (phone) {
+    if (marking && !mark && !given) {
+      return (
+        <section className="homework__step">
+          <MarkTools stepped starOptions={starOptions} wishOptions={wishOptions} giveLabel={`Give back to ${name}`} onGive={give} onCancel={() => setMarking(false)} />
+        </section>
+      );
+    }
+    if (given && mark) {
+      return (
+        <section className="homework__step panel given">
+          {s && <StudentFace student={s} size={110} mood="proud" />}
+          <p className="h-md board-green" aria-live="polite">{name} is so happy!</p>
+          <p>“Thank you, Teacher!” <SpeakButton text="Thank you, Teacher!" small label="" /></p>
+          <div className="paper__stickers">{mark.stickers.map((st) => <span key={st} className="stamp">{st}!</span>)}</div>
+          <div className="row">{pinBtn}<button type="button" className="btn btn--outline" onClick={onDone}>All homework</button></div>
+        </section>
+      );
+    }
+    return (
+      <section className="homework__step">
+        {paper}
+        {!mark ? (
+          <button type="button" className="btn btn--primary btn--big" onClick={() => setMarking(true)}>Mark it kindly</button>
+        ) : (
+          <div className="row">{pinBtn}<button type="button" className="btn btn--outline" onClick={onDone}>All homework</button></div>
+        )}
+      </section>
+    );
+  }
+
+  return (
+    <section className="homework__main">
+      {paper}
 
       <aside className="homework__tools">
         {mark && !given ? (
@@ -154,29 +260,10 @@ function MarkStudent({ topic, index }: { topic: Topic; index: number }) {
             starOptions={starOptions}
             wishOptions={wishOptions}
             giveLabel={`Give back to ${name}`}
-            onGive={(m) => {
-              dispatch({ type: 'mark', key, topicId: topic.id, mark: m });
-              dispatch({ type: 'kind' });
-              chime();
-              setGiven(true);
-            }}
+            onGive={give}
           />
         )}
-        {mark && (
-          <button
-            type="button"
-            className="btn btn--outline btn--big"
-            disabled={pinned}
-            onClick={() =>
-              dispatch({
-                type: 'pin',
-                pin: { id: pinId, kind: w.type === 'draw' ? 'drawing' : w.type === 'wordHunt' ? 'wordHunt' : 'homework', text: correctedLines(w).slice(0, 2).join(w.type === 'wordHunt' ? ', ' : ' '), by: name, tint: TINT[w.type], createdAt: new Date().toISOString() },
-              })
-            }
-          >
-            {pinned ? 'Pinned on the notice board' : 'Pin to the notice board'}
-          </button>
-        )}
+        {mark && pinBtn}
       </aside>
     </section>
   );

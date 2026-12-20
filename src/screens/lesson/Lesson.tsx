@@ -9,6 +9,7 @@ import { isLessonOpen, lessonsDone, STORY_NEEDS } from '../../game/progress';
 import { href } from '../../router';
 import { LESSON_META, useToday } from '../../state/derived';
 import { useStore } from '../../state/store';
+import { usePhone } from '../../state/usePhone';
 import { SayHello } from './SayHello';
 import { WordGarden } from './WordGarden';
 import { SoundShop } from './SoundShop';
@@ -33,6 +34,7 @@ export function Lesson({ topicId, lesson }: { topicId: string; lesson: string })
   const topic = topics.find((t) => t.id === topicId);
   const [step, setStep] = useState(0);
   const [finished, setFinished] = useState(false);
+  const phone = usePhone();
 
   if (!topic || !LESSON_IDS.includes(lesson as LessonId) || !playable(topic)) {
     return (
@@ -80,7 +82,7 @@ export function Lesson({ topicId, lesson }: { topicId: string; lesson: string })
           <h2 className="h-xl board-green">Lovely teaching!</h2>
           <p>Your class learned so much today. Thank you, Teacher.</p>
           <ul className="finished__kids" aria-hidden="true">
-            {STUDENTS.map((s) => <li key={s.id}><StudentFace student={s} mood="proud" size={64} /></li>)}
+            {STUDENTS.map((s) => <li key={s.id}><StudentFace student={s} mood="proud" size={phone ? 44 : 64} /></li>)}
           </ul>
           <div className="row">
             <a className="btn btn--primary btn--big" href={href()}>Back to class</a>
@@ -94,7 +96,7 @@ export function Lesson({ topicId, lesson }: { topicId: string; lesson: string })
       ) : (
         <div className="lesson__body">
           <Body key={`${topic.id}-${id}`} topic={topic} onDone={onDone} setStep={setStep} />
-          <aside className="lesson__aside">
+          {!phone && <aside className="lesson__aside">
             <section className="steps">
               <h2 className="h-sm">Lesson steps</h2>
               <ol>
@@ -110,7 +112,7 @@ export function Lesson({ topicId, lesson }: { topicId: string; lesson: string })
               <b>Teacher tip</b>
               <p>{TIPS[id]}</p>
             </section>
-          </aside>
+          </aside>}
         </div>
       )}
     </main>

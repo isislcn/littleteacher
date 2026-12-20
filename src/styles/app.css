@@ -312,3 +312,117 @@ a.lesson-card:hover { border-color: var(--board); }
   .story__text { font-size: 22px; }
   .paper { padding: 16px; }
 }
+
+/* ---------- phone layouts (≤ 760px): every screen fits, long flows become steps ---------- */
+.phone-nav { display: none; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pager__dots { display: flex; gap: 6px; }
+.dot--sm { width: 16px; height: 8px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.week-switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chalk-soft { color: var(--chalk-soft); }
+.note-btn { all: unset; display: block; width: 100%; cursor: pointer; border-radius: 4px; }
+.note-btn:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.class-strip { display: flex; gap: 14px; overflow-x: auto; padding: 10px 14px; background: var(--paper-2); border-radius: var(--radius-lg); scrollbar-width: none; }
+.class-strip .kid { flex: none; }
+.homework__step, .homework__phone-body { display: flex; flex-direction: column; gap: 14px; }
+.tray--phone { width: 100%; }
+
+@media (max-width: 760px) {
+  .screen { padding: 12px 14px 92px; gap: 12px; min-height: 100dvh; }
+  .h-xl { font-size: 28px; }
+  .btn { font-size: 17px; padding: 10px 16px; }
+  .btn--big { font-size: 18px; min-height: 52px; padding: 10px 20px; }
+
+  .phone-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--card); border-top: 2px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
+  .phone-nav__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; text-decoration: none; color: var(--ink-muted); font-size: 13px; font-weight: 700; border-radius: 12px; }
+  .phone-nav__item.is-on { color: var(--board); background: var(--sage-tint); }
+
+  .topbar { grid-template-columns: auto 1fr auto; text-align: left; gap: 8px; }
+  .topbar__back { min-width: var(--tap-min); justify-content: center; background: none; border: 0; color: var(--board); padding: 0; }
+  .topbar__back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .topbar__title { font-size: 19px; text-align: left; justify-self: start; }
+  .topbar__right { justify-self: end; }
+  .dots { gap: 5px; }
+  .dot { width: 18px; height: 8px; }
+
+  .blackboard--slim { padding: 8px; }
+  .blackboard--slim .blackboard__board { padding: 14px 18px; }
+  .hub--phone .topic-board__title { font-size: 30px; margin: 2px 0 6px; }
+  .hub--phone .topic-board__kicker { font-size: 13px; }
+  .hub--phone .topic-board__line { font-size: 17px; }
+  .hub--phone .hub__me { padding: 0; }
+  .hub--phone .hub__me > span { gap: 2px; }
+  .hub__grownups { align-self: center; display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 12px; }
+  .lesson-grid--phone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lesson-grid--phone .lesson-card { padding: 12px; gap: 6px; min-height: 0; }
+  .lesson-grid--phone .lesson-card__tile { width: 40px; height: 40px; font-size: 17px; }
+  .lesson-grid--phone .lesson-card__name { font-size: 17px; }
+
+  .make-teacher--phone { gap: 12px; }
+  .make-teacher--phone .make-teacher__stage { min-height: 0; gap: 8px; }
+  .nameplate--sm { font-size: 20px; padding: 6px 16px; }
+  .make-teacher__step { min-height: 230px; }
+  .make-teacher__step .swatches { gap: 10px; }
+
+  .lesson__body { gap: 12px; }
+  .panel { padding: 14px; gap: 12px; }
+  .bubble { font-size: 17px; padding: 10px 12px; }
+  .choice { font-size: 17px; padding: 10px 12px; }
+  .garden__word { font-size: 38px; }
+  .picture-btn { width: 100px; min-height: 100px; }
+  .word-btn { min-width: 96px; font-size: 22px; }
+  .shop__board { gap: 12px; }
+  .shop__sound { flex-direction: row; justify-content: space-between; width: 100%; }
+  .shop__big { font-size: 60px; }
+  .shop__cards { grid-template-columns: 1fr; }
+  .sound-card { padding: 14px; }
+  .sound-card__word { font-size: 30px; }
+  .mini { min-width: 96px; min-height: 56px; font-size: 18px; }
+  .story__picture { min-height: 150px; padding: 10px; }
+  .story__text { font-size: 22px; }
+  .finished { padding: 20px; }
+
+  .paper { min-height: 0; padding: 14px 16px; }
+  .paper__lines, .paper__hunt { font-size: 26px; line-height: 38px; }
+  .paper--lined { background-image: repeating-linear-gradient(transparent 0 36px, #CFE0EA 36px 38px); }
+  .stars-wish { padding: 12px; }
+  .mark-tools { gap: 12px; }
+
+  .cork--phone { border-width: 8px; padding: 14px; min-height: 0; }
+  .cork--phone .cork__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .cork--phone .note--small .note__text { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .sticker-grid { gap: 8px; }
+  .decor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .book { min-height: 140px; padding: 12px; }
+  .toast { flex-direction: column; bottom: 84px; text-align: center; }
+}
+@media (max-width: 1060px) {
+  .lesson__body, .homework__main { align-items: stretch; }
+}
+@media (max-width: 760px) {
+  .make-teacher--phone { align-items: stretch; }
+  .class-strip { gap: 8px; padding: 8px 10px; justify-content: space-between; }
+}
+.given { align-items: center; text-align: center; }
+.hub--phone .hub__header { flex-wrap: nowrap; }
+@media (max-width: 760px) and (max-height: 720px) {
+  .screen { gap: 8px; padding-top: 8px; }
+  .hub--phone .topic-board__title { font-size: 24px; }
+  .hub--phone .topic-board__kicker { display: none; }
+  .lesson-grid--phone { gap: 8px; }
+  .lesson-grid--phone .lesson-card { padding: 8px 10px; gap: 2px; }
+  .lesson-grid--phone .lesson-card__tile { width: 32px; height: 32px; font-size: 15px; border-radius: 8px; }
+  .paper__lines, .paper__hunt { font-size: 22px; line-height: 32px; }
+  .paper--lined { background-image: repeating-linear-gradient(transparent 0 30px, #CFE0EA 30px 32px); }
+  .paper { gap: 8px; }
+  .bubble { font-size: 16px; padding: 8px 10px; }
+  .choices { gap: 6px; }
+  .make-teacher__step { min-height: 0; }
+  .make-teacher--phone .make-teacher__stage svg { width: 100px; height: 84px; }
+  textarea.input { min-height: 0; }
+  .homework--phone textarea { height: 150px; }
+  .stamp { padding: 10px 14px; }
+}
+.pager .btn { white-space: nowrap; }

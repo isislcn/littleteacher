@@ -12,6 +12,7 @@ import { speak } from '../../audio/speech';
 import { teacherTitle } from '../../state/derived';
 import { useStore } from '../../state/store';
 import type { LessonProps } from './Lesson';
+import { usePhone } from '../../state/usePhone';
 
 type Sorted = Record<string, 'yes' | 'no'>;
 
@@ -24,6 +25,7 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
   const [sorted, setSorted] = useState<Sorted>({});
   const [hint, setHint] = useState<string | null>(null);
   const [helped, setHelped] = useState(false);
+  const phone = usePhone();
   const cards = useMemo(() => shuffle(shop.cards, Math.random), [shop.cards]);
   const friend = studentById(shop.mistake.student) ?? STUDENTS[0];
   const helper = useMemo(() => shuffle(STUDENTS.filter((s) => s.id !== friend.id), Math.random)[0], [friend.id]);
@@ -43,7 +45,7 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
 
   return (
     <div className="shop">
-      <Blackboard ledge={false}>
+      {!(phone && phase === 3) && <Blackboard ledge={false}>
         <div className="shop__board">
           <div className="shop__sound">
             <div className="shop__big" aria-hidden="true">{sound}</div>
@@ -66,11 +68,11 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
               <>
                 <p>Help your class: which words start with <b className="chalk-accent">{sound}</b>? Tap to sort.</p>
                 <ul className="shop__cards">
-                  {cards.map((c) => {
+                  {(phone ? cards.filter((c) => !sorted[c.word]).slice(0, 1) : cards).map((c) => {
                     const s = sorted[c.word];
                     return (
                       <li key={c.word} className={`sound-card ${s ? `is-${s}` : ''}`}>
-                        {(c.picture ?? (hasIcon(c.word) ? c.word : undefined)) && <Picture id={c.picture ?? c.word} size={56} color="#F3F0E6" />}
+                        {(c.picture ?? (hasIcon(c.word) ? c.word : undefined)) && <Picture id={c.picture ?? c.word} size={phone ? 72 : 56} color="#F3F0E6" />}
                         <button type="button" className="sound-card__word" onClick={() => speak(c.word)} aria-label={`Hear ${c.word}`}>{c.word}</button>
                         {s ? (
                           <span className="sound-card__tag">{s === 'yes' ? `${sound} — yes!` : `not ${sound}`}</span>
@@ -84,6 +86,9 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
                     );
                   })}
                 </ul>
+                {phone && phase === 2 && (
+                  <p className="small chalk-soft">{Object.keys(sorted).length} of {cards.length} sorted{Object.keys(sorted).length ? `: ${cards.filter((c) => sorted[c.word]).map((c) => c.word).join(', ')}` : ''}</p>
+                )}
                 {hint && <p className="chalk-hint" role="status">{hint}</p>}
                 {phase === 2 && allSorted && (
                   <button type="button" className="btn btn--chalk btn--big" onClick={() => setPhase(3)}>All sorted!</button>
@@ -92,7 +97,7 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
             )}
           </div>
         </div>
-      </Blackboard>
+      </Blackboard>}
 
       {phase === 3 && (
         <section className="panel">
