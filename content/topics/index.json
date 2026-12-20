@@ -1,0 +1,11 @@
+{
+  "topics": [
+    { "weekOf": "2026-12-14", "file": "2026-12-14-bakery.json" },
+    { "weekOf": "2026-12-21", "file": "2026-12-21-christmas.json" }
+  ],
+  "ideasForLaterWeeks": [
+    "My Family (th)", "At the Park (pl)", "New Year (ear)", "Snow Day (ow)", "Pets (sh)",
+    "At the Zoo (oo)", "My Body (ch)", "Food I Like (ee)", "Weather (ai)", "Lunar New Year (seasonal)",
+    "Spring Garden (gr)", "Easter / Spring Holiday (seasonal)"
+  ]
+}

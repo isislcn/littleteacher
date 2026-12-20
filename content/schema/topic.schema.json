@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "little-teacher/topic.schema.json",
+  "title": "Weekly topic",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "weekOf",
+    "sticker",
+    "sayHello",
+    "wordGarden",
+    "soundShop",
+    "storyTime",
+    "homework"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "regular",
+        "seasonal"
+      ]
+    },
+    "weekOf": {
+      "type": "string",
+      "format": "date",
+      "description": "Monday of the week this topic is current"
+    },
+    "blackboard": {
+      "type": "object",
+      "properties": {
+        "sound": {
+          "type": "string"
+        },
+        "phrase": {
+          "type": "string"
+        },
+        "drawing": {
+          "type": "string"
+        }
+      }
+    },
+    "sticker": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "tint",
+        "ring"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "tint": {
+          "type": "string"
+        },
+        "ring": {
+          "type": "string"
+        }
+      }
+    },
+    "unlocks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Extra item ids granted on completion, e.g. avatar-santa-hat"
+    },
+    "sayHello": {
+      "type": "object",
+      "required": [
+        "setting",
+        "turns"
+      ],
+      "properties": {
+        "setting": {
+          "type": "string"
+        },
+        "turns": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "speaker"
+            ],
+            "properties": {
+              "speaker": {
+                "type": "string",
+                "description": "'teacher' or a student id"
+              },
+              "line": {
+                "type": "string",
+                "description": "Fixed line (student turns)"
+              },
+              "choices": {
+                "type": "array",
+                "description": "Teacher turns: 2-3 options. 'kind' marks the model answer; others still continue with a gentle hint.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "boolean"
+                    },
+                    "hint": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "wordGarden": {
+      "type": "object",
+      "required": [
+        "words"
+      ],
+      "properties": {
+        "words": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "word",
+              "picture"
+            ],
+            "properties": {
+              "word": {
+                "type": "string"
+              },
+              "picture": {
+                "type": "string",
+                "description": "icon id or path under public/pictures"
+              },
+              "sentence": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "soundShop": {
+      "type": "object",
+      "required": [
+        "sound",
+        "cards",
+        "mistake"
+      ],
+      "properties": {
+        "sound": {
+          "type": "string"
+        },
+        "cards": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "word",
+              "hasSound"
+            ],
+            "properties": {
+              "word": {
+                "type": "string"
+              },
+              "hasSound": {
+                "type": "boolean"
+              },
+              "picture": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "mistake": {
+          "type": "object",
+          "required": [
+            "student",
+            "says",
+            "replies"
+          ],
+          "properties": {
+            "student": {
+              "type": "string"
+            },
+            "says": {
+              "type": "string"
+            },
+            "replies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "storyTime": {
+      "type": "object",
+      "required": [
+        "title",
+        "pages"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "picture": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "homework": {
+      "type": "object",
+      "required": [
+        "childPrompt",
+        "studentWork"
+      ],
+      "properties": {
+        "childPrompt": {
+          "type": "object",
+          "required": [
+            "type",
+            "prompt"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "write",
+                "draw",
+                "record"
+              ]
+            },
+            "prompt": {
+              "type": "string"
+            }
+          }
+        },
+        "studentWork": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "student",
+              "type",
+              "lines"
+            ],
+            "properties": {
+              "student": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "write",
+                  "draw",
+                  "wordHunt"
+                ]
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fixes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "wrong",
+                    "right",
+                    "tip"
+                  ],
+                  "properties": {
+                    "wrong": {
+                      "type": "string"
+                    },
+                    "right": {
+                      "type": "string"
+                    },
+                    "tip": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "description": "Optional. About 1 in 5 dialogues, a student teaches the teacher one of these.",
+      "items": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "student": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

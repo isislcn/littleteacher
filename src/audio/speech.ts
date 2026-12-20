@@ -1,0 +1,83 @@
+// Web Speech API. Speaks only when called from a tap: never autoplay.
+let chosen: SpeechSynthesisVoice | null = null;
+let preferredURI: string | undefined;
+let volume = 0.6;
+
+const synth = (): SpeechSynthesis | null => (typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null);
+
+export function speechAvailable(): boolean {
+  return !!synth();
+}
+
+export function englishVoices(): SpeechSynthesisVoice[] {
+  const s = synth();
+  if (!s) return [];
+  return s.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+}
+
+function rank(v: SpeechSynthesisVoice): number {
+  // British English first (content uses British spelling), then other English.
+  // Local voices are preferred: they work offline and send nothing anywhere.
+  let r = 0;
+  if (/en[-_]GB/i.test(v.lang)) r += 100;
+  else if (/en[-_](US|AU|IE|NZ|CA)/i.test(v.lang)) r += 50;
+  if (v.localService) r += 30;
+  if (/female|samantha|serena|kate|libby|sonia|martha|google uk english female/i.test(v.name)) r += 5;
+  return r;
+}
+
+export function pickVoice(): SpeechSynthesisVoice | null {
+  const voices = englishVoices();
+  if (!voices.length) return null;
+  const pref = preferredURI ? voices.find((v) => v.voiceURI === preferredURI) : undefined;
+  chosen = pref ?? [...voices].sort((a, b) => rank(b) - rank(a))[0];
+  return chosen;
+}
+
+export function configureSpeech(opts: { voiceURI?: string; volume?: number }): void {
+  preferredURI = opts.voiceURI;
+  if (typeof opts.volume === 'number') volume = opts.volume;
+  pickVoice();
+}
+
+export function initSpeech(onVoices?: () => void): void {
+  const s = synth();
+  if (!s) return;
+  pickVoice();
+  s.addEventListener?.('voiceschanged', () => {
+    pickVoice();
+    onVoices?.();
+  });
+}
+
+export interface SpeakOptions {
+  quiet?: boolean;
+  onWord?: (charIndex: number) => void;
+  onEnd?: () => void;
+}
+
+export function speak(text: string, opts: SpeakOptions = {}): void {
+  const s = synth();
+  if (!s) {
+    opts.onEnd?.();
+    return;
+  }
+  s.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if (!chosen) pickVoice();
+  if (chosen) {
+    u.voice = chosen;
+    u.lang = chosen.lang;
+  } else u.lang = 'en-GB';
+  u.rate = 0.85; // a little slower for early readers
+  u.pitch = 1.05;
+  u.volume = Math.max(0, Math.min(1, volume * (opts.quiet ? 0.6 : 1)));
+  if (opts.onWord) u.onboundary = (e) => e.name === 'word' && opts.onWord!(e.charIndex);
+  u.onend = () => opts.onEnd?.();
+  u.onerror = () => opts.onEnd?.();
+  s.speak(u);
+}
+
+export function stopSpeaking(): void {
+  synth()?.cancel();
+}

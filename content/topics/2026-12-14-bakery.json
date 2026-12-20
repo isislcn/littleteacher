@@ -1,0 +1,165 @@
+{
+  "id": "bakery",
+  "title": "At the Bakery",
+  "kind": "regular",
+  "weekOf": "2026-12-14",
+  "blackboard": {
+    "sound": "br",
+    "phrase": "Can I have a bun, please?",
+    "drawing": "bread"
+  },
+  "sticker": {
+    "id": "bakery",
+    "label": "Bakery",
+    "tint": "#F6E1B3",
+    "ring": "#E8B44C"
+  },
+  "sayHello": {
+    "setting": "At the bakery counter",
+    "turns": [
+      {
+        "speaker": "teacher",
+        "choices": [
+          {
+            "text": "Hello! Can I have a bun, please?",
+            "kind": true
+          },
+          {
+            "text": "Give me a bun.",
+            "hint": "What magic word can we add?"
+          }
+        ]
+      },
+      {
+        "speaker": "ben",
+        "line": "Here you are! That is one pound, please."
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          {
+            "text": "Thank you very much!",
+            "kind": true
+          },
+          {
+            "text": "Here is one pound. Thank you!",
+            "kind": true
+          }
+        ]
+      }
+    ]
+  },
+  "wordGarden": {
+    "words": [
+      {
+        "word": "bun",
+        "picture": "bun"
+      },
+      {
+        "word": "cake",
+        "picture": "cake"
+      },
+      {
+        "word": "bread",
+        "picture": "bread"
+      },
+      {
+        "word": "flour",
+        "picture": "flour"
+      },
+      {
+        "word": "oven",
+        "picture": "oven"
+      }
+    ]
+  },
+  "soundShop": {
+    "sound": "br",
+    "cards": [
+      {
+        "word": "bread",
+        "hasSound": true
+      },
+      {
+        "word": "brick",
+        "hasSound": true
+      },
+      {
+        "word": "bus",
+        "hasSound": false
+      },
+      {
+        "word": "brush",
+        "hasSound": true
+      }
+    ],
+    "mistake": {
+      "student": "sam",
+      "says": "Teacher… I put bus in br. Is that wrong?",
+      "replies": [
+        {
+          "text": "Good try, Sam! Let's listen together: b-u-s. It starts with just b.",
+          "kind": true
+        },
+        {
+          "text": "Thank you for asking. Who can help Sam?",
+          "kind": true
+        }
+      ]
+    }
+  },
+  "storyTime": {
+    "title": "The Little Bun",
+    "pages": [
+      {
+        "text": "A little bun sits in the bakery window."
+      },
+      {
+        "text": "A girl looks at the bun. \"Can I have that bun, please?\""
+      },
+      {
+        "text": "She shares the bun with her brother. Yum!"
+      }
+    ]
+  },
+  "homework": {
+    "childPrompt": {
+      "type": "write",
+      "prompt": "Write about your favourite bakery food. Use 3 sentences."
+    },
+    "studentWork": [
+      {
+        "student": "harry",
+        "type": "write",
+        "lines": [
+          "I like brown bred.",
+          "It is soft and yumy.",
+          "My mum buys it on Saturday.",
+          "I eat it with jam!"
+        ],
+        "fixes": [
+          {
+            "wrong": "bred",
+            "right": "bread",
+            "tip": "\"ea\" makes the e sound here"
+          },
+          {
+            "wrong": "yumy",
+            "right": "yummy",
+            "tip": "two m's"
+          }
+        ]
+      }
+    ]
+  },
+  "facts": [
+    {
+      "student": "harry",
+      "text": "Did you know bread gets big because of tiny things called yeast?"
+    },
+    {
+      "student": "noor",
+      "text": "Did you know a baker starts work when it is still dark?"
+    }
+  ]
+}

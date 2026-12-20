@@ -1,0 +1,240 @@
+{
+  "id": "christmas-2026",
+  "title": "Christmas Time",
+  "kind": "seasonal",
+  "weekOf": "2026-12-21",
+  "blackboard": {
+    "sound": "sn",
+    "phrase": "What would you like for Christmas?",
+    "drawing": "tree"
+  },
+  "sticker": {
+    "id": "christmas",
+    "label": "Christmas",
+    "tint": "#F4D3C9",
+    "ring": "#B0482E"
+  },
+  "unlocks": [
+    "avatar-santa-hat"
+  ],
+  "sayHello": {
+    "setting": "Making cards in the classroom",
+    "turns": [
+      {
+        "speaker": "teacher",
+        "choices": [
+          {
+            "text": "Good morning, everyone! What would you like for Christmas?",
+            "kind": true
+          },
+          {
+            "text": "Everyone, tell me what you want.",
+            "hint": "Try a friendly question with a greeting."
+          }
+        ]
+      },
+      {
+        "speaker": "noor",
+        "line": "I would like a red sled, please!"
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          {
+            "text": "A red sled! That sounds fun. Thank you, Noor.",
+            "kind": true
+          },
+          {
+            "text": "Okay. Next.",
+            "hint": "Noor shared something. How can you say thanks?"
+          }
+        ]
+      },
+      {
+        "speaker": "sam",
+        "line": "Teacher, what would YOU like for Christmas?"
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          {
+            "text": "What a kind question, Sam! I would like a big book of stories.",
+            "kind": true
+          },
+          {
+            "text": "I would like a warm hat and some snow!",
+            "kind": true
+          }
+        ]
+      }
+    ]
+  },
+  "wordGarden": {
+    "words": [
+      {
+        "word": "tree",
+        "picture": "tree",
+        "sentence": "The tree has lights."
+      },
+      {
+        "word": "gift",
+        "picture": "gift",
+        "sentence": "This gift is for you."
+      },
+      {
+        "word": "star",
+        "picture": "star",
+        "sentence": "The star is on top."
+      },
+      {
+        "word": "sock",
+        "picture": "sock",
+        "sentence": "I hang up my sock."
+      },
+      {
+        "word": "snow",
+        "picture": "snow",
+        "sentence": "The snow is white."
+      }
+    ]
+  },
+  "soundShop": {
+    "sound": "sn",
+    "cards": [
+      {
+        "word": "snow",
+        "hasSound": true,
+        "picture": "snow"
+      },
+      {
+        "word": "snowman",
+        "hasSound": true,
+        "picture": "snowman"
+      },
+      {
+        "word": "snack",
+        "hasSound": true,
+        "picture": "snack"
+      },
+      {
+        "word": "star",
+        "hasSound": false,
+        "picture": "star"
+      },
+      {
+        "word": "sock",
+        "hasSound": false,
+        "picture": "sock"
+      },
+      {
+        "word": "sneeze",
+        "hasSound": true,
+        "picture": "sneeze"
+      }
+    ],
+    "mistake": {
+      "student": "sam",
+      "says": "Teacher… I put star in sn. Is that wrong?",
+      "replies": [
+        {
+          "text": "Good try, Sam! Let's listen together: s-t-ar. It starts with st, not sn. Can you move it?",
+          "kind": true
+        },
+        {
+          "text": "Thank you for asking. Who can help Sam find the sound?",
+          "kind": true
+        },
+        {
+          "text": "Let's all say snow and star. Do they sound the same at the start?",
+          "kind": true
+        }
+      ]
+    }
+  },
+  "storyTime": {
+    "title": "The Snowman's Gift",
+    "pages": [
+      {
+        "text": "It is snowing. Aiko and Ben make a snowman.",
+        "picture": "story-snowman-1"
+      },
+      {
+        "text": "The snowman has a red hat and a long scarf.",
+        "picture": "story-snowman-2"
+      },
+      {
+        "text": "\"He looks cold,\" says Ben. \"Let's give him a gift.\"",
+        "picture": "story-snowman-3"
+      },
+      {
+        "text": "Aiko gives him her sock. Ben gives him a star.",
+        "picture": "story-snowman-4"
+      },
+      {
+        "text": "In the morning, there is a gift in the snow. It says: Thank you, friends!",
+        "picture": "story-snowman-5"
+      },
+      {
+        "text": "Being kind is the best gift.",
+        "picture": "story-snowman-6"
+      }
+    ]
+  },
+  "homework": {
+    "childPrompt": {
+      "type": "draw",
+      "prompt": "Draw a Christmas card for a friend. Write: To ___, Merry Christmas! From ___."
+    },
+    "studentWork": [
+      {
+        "student": "harry",
+        "type": "write",
+        "lines": [
+          "I like the snow.",
+          "I make a snoman.",
+          "He has a red hat.",
+          "Merry Crismas!"
+        ],
+        "fixes": [
+          {
+            "wrong": "snoman",
+            "right": "snowman",
+            "tip": "snow + man"
+          },
+          {
+            "wrong": "Crismas",
+            "right": "Christmas",
+            "tip": "There is a quiet h and t: Ch-ris-t-mas"
+          }
+        ]
+      },
+      {
+        "student": "noor",
+        "type": "wordHunt",
+        "lines": [
+          "snow",
+          "snack",
+          "snail",
+          "sock"
+        ],
+        "fixes": [
+          {
+            "wrong": "sock",
+            "right": "(not an sn word)",
+            "tip": "sock starts with s, then o"
+          }
+        ]
+      }
+    ]
+  },
+  "facts": [
+    {
+      "student": "aiko",
+      "text": "Did you know every snowflake has six sides?"
+    },
+    {
+      "student": "leo",
+      "text": "Did you know snow is made of tiny bits of ice?"
+    }
+  ]
+}

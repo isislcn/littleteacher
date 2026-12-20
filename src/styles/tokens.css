@@ -1,0 +1,70 @@
+
+:root {
+  /* surfaces */
+  --paper: #F6F1E7;
+  --paper-2: #EFE6D6;
+  --card: #FFFFFF;
+  --line: #E8DFCF;
+
+  /* classroom */
+  --board: #2E4A3D;
+  --board-dark: #1D3128;
+  --chalk: #F3F0E6;
+  --chalk-accent: #F2C66D;
+  --chalk-soft: #CFE0C8;
+  --wood: #B98A5E;
+  --cork: #C9A27A;
+  --cork-frame: #9C7350;
+
+  /* text */
+  --ink: #2B2B2B;
+  --ink-muted: #5C5A55;
+  --handwriting: #2D3A6B;
+
+  /* crayons */
+  --sky: #6FA8C9;   --sky-tint: #E6F0F6;
+  --sage: #8DB38B;  --sage-tint: #E3EEDF;
+  --mustard: #E8B44C; --mustard-tint: #FFF1CC;
+  --coral: #E07A5F; --coral-tint: #FBE3DC;
+  --lilac: #9A86B8; --lilac-tint: #E6DDF0;
+
+  /* type */
+  --font-heading: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Andika', system-ui, sans-serif;
+  --font-hand: 'Patrick Hand', cursive;
+  --text-sm: 14px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 36px;
+  --text-3xl: 46px;
+
+  /* shape + space */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --tap-min: 48px;
+
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-base: 0ms; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.4;
+}
+
+button, a { min-height: var(--tap-min); }
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }

@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fredoka;font-weight:600;src:url('../node_modules/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2')}
+@font-face{font-family:Andika;font-weight:400;src:url('../node_modules/@fontsource/andika/files/andika-latin-400-normal.woff2')}
+@font-face{font-family:'Patrick Hand';src:url('../node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2')}
+html,body{margin:0;width:1280px;height:640px;overflow:hidden}
+body{background:#F6F1E7;font-family:Andika;display:flex;align-items:center;justify-content:center}
+.wrap{width:1160px;height:540px;display:flex;flex-direction:column;gap:18px}
+.wood{background:#B98A5E;border-radius:22px;padding:18px;flex:1}
+.board{background:#2E4A3D;border-radius:10px;height:100%;box-sizing:border-box;padding:40px 56px;display:flex;align-items:center;justify-content:space-between;color:#F3F0E6}
+h1{font-family:Fredoka;font-weight:600;font-size:104px;margin:0;line-height:1}
+.sub{font-size:34px;margin-top:18px;line-height:1.35}
+.sub b{color:#F2C66D}
+.tag{font-family:'Patrick Hand';font-size:30px;color:#CFE0C8;margin-top:22px}
+.kids{display:flex;gap:26px;justify-content:center;align-items:center}
+.ledge{display:flex;justify-content:flex-end;gap:10px;margin:-10px 30px 0}
+.ledge span{height:10px;width:34px;background:#F3F0E6;border-radius:3px}.ledge span+span{width:24px;background:#F2C66D}
+</style></head><body><div class="wrap">
+<div class="wood"><div class="board">
+<div><h1>Little Teacher</h1>
+<div class="sub">Be the teacher! Learn <b>words</b>, <b>sounds</b><br>and kind conversation.</div>
+<div class="tag">For ages 7–8 · no ads · no accounts · no tracking</div></div>
+<svg width="300" height="250" viewBox="-14 -6 84 70">
+<path d="M47 12 Q66 10 64 34 Q62 46 56 50 Q58 34 49 22 Z" fill="#7A4B2A"/><circle cx="50" cy="15" r="3" fill="#E07A5F"/>
+<circle cx="28" cy="28" r="26" fill="#F2D5B8"/><path d="M6 26 Q8 4 28 4 Q48 4 50 26 Q44 14 28 14 Q12 14 6 26Z" fill="#7A4B2A"/>
+<circle cx="20" cy="30" r="2.6" fill="#2B2B2B"/><circle cx="36" cy="30" r="2.6" fill="#2B2B2B"/>
+<g fill="#E07A5F" opacity=".4"><circle cx="14" cy="37" r="3.5"/><circle cx="42" cy="37" r="3.5"/></g>
+<path d="M20 39 Q28 45 36 39" stroke="#2B2B2B" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g fill="none" stroke="#F3F0E6" stroke-width="1.6"><circle cx="20" cy="30" r="6.5"/><circle cx="36" cy="30" r="6.5"/><line x1="26.5" y1="30" x2="29.5" y2="30"/></g>
+</svg></div></div>
+<div class="ledge"><span></span><span></span></div>
+<div class="kids" id="kids"></div>
+</div>
+<script>
+const k=[["#F2D5B8","#3B2A20","short"],["#C68B5E","#2B2B2B","curly"],["#F5DEC4","#1F1F2E","pigtails"],["#8D5A3B","#2B2B2B","short"],["#D9A877","#5A3A22","braids"],["#F7E0CC","#C98B3C","short"]];
+document.getElementById('kids').innerHTML=k.map(([s,h,st])=>'<svg width="84" height="70" viewBox="-14 -6 84 70">'+
+(st=="curly"?'<g fill="'+h+'"><circle cx="28" cy="22" r="27"/><circle cx="4" cy="30" r="8"/><circle cx="52" cy="30" r="8"/></g>':'')+
+(st=="pigtails"?'<path d="M47 12 Q66 10 64 34 Q62 46 56 50 Q58 34 49 22 Z" fill="'+h+'"/><path d="M9 12 Q-10 10 -8 34 Q-6 46 0 50 Q-2 34 7 22 Z" fill="'+h+'"/>':'')+
+(st=="braids"?'<g fill="'+h+'"><circle cx="4" cy="32" r="5"/><circle cx="3" cy="40" r="5"/><circle cx="3" cy="48" r="5"/><circle cx="52" cy="32" r="5"/><circle cx="53" cy="40" r="5"/><circle cx="53" cy="48" r="5"/></g>':'')+
+'<circle cx="28" cy="28" r="26" fill="'+s+'"/><path d="M6 26 Q8 4 28 4 Q48 4 50 26 Q44 14 28 14 Q12 14 6 26Z" fill="'+h+'"/><circle cx="20" cy="30" r="2.6" fill="#2B2B2B"/><circle cx="36" cy="30" r="2.6" fill="#2B2B2B"/><path d="M20 39 Q28 45 36 39" stroke="#2B2B2B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>').join('');
+</script></body></html>
