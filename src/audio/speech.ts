@@ -100,3 +100,8 @@ export function stopSpeaking(): void {
   current = null;
   synth()?.cancel();
 }
+
+/** The volume a grown-up chose, for other sounds (clips) to match. */
+export function speechVolume(): number {
+  return volume;
+}

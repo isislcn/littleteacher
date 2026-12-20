@@ -14,6 +14,7 @@ import { SayHello } from './SayHello';
 import { WordGarden } from './WordGarden';
 import { SoundShop } from './SoundShop';
 import { StoryTime } from './StoryTime';
+import { Spelling } from './Spelling';
 
 export interface LessonProps {
   topic: import('../../content/types').Topic;
@@ -25,6 +26,7 @@ export const STEPS: Record<LessonId, string[]> = {
   sayHello: ['Say hello', 'Listen to a friend', 'Keep chatting', 'Say goodbye kindly'],
   wordGarden: ['Hear the word', 'Say it together', 'Find the picture', 'Answer questions'],
   soundShop: ['Listen to the sound', 'Say it with the class', 'Sort the words', 'Help a friend'],
+  spelling: ['Hear the word', 'Build it with letters', 'Spell it together', 'Check a friend’s spelling'],
   storyTime: ['Look at the picture', 'Read together', 'Turn the page', 'The end'],
 };
 
@@ -61,7 +63,7 @@ export function Lesson({ topicId, lesson }: { topicId: string; lesson: string })
     setFinished(true);
   };
   const steps = STEPS[id];
-  const Body = { sayHello: SayHello, wordGarden: WordGarden, soundShop: SoundShop, storyTime: StoryTime }[id];
+  const Body = { sayHello: SayHello, wordGarden: WordGarden, soundShop: SoundShop, spelling: Spelling, storyTime: StoryTime }[id];
   const done = lessonsDone(state.save, topic.id);
   const nextLesson = LESSON_IDS.find((l) => !done.includes(l) && isLessonOpen(state.save, topic.id, l));
 
@@ -123,5 +125,6 @@ const TIPS: Record<LessonId, string> = {
   sayHello: 'Good teachers say please and thank you too. A kind word helps everyone feel brave.',
   wordGarden: 'Say each word slowly. It’s fine to hear it again and again.',
   soundShop: 'When someone makes a mistake, thank them for trying. Mistakes help the whole class learn.',
+  spelling: 'Say each letter as you tap it. If a letter isn’t right yet, just try another. There’s no rush.',
   storyTime: 'Tap any word to hear it. Point to the words as you read together.',
 };

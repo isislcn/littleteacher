@@ -39,7 +39,7 @@ export function Board() {
                 {notYet.map((t) => <Sticker key={t.id} label={playable(t) ? t.sticker.label : 'Soon'} shape={t.sticker.shape} locked />)}
                 {Array.from({ length: empty }, (_, i) => <Sticker key={`e${i}`} label="Later" locked />)}
               </div>
-              <p className="small muted">Stickers come from teaching all four lessons of a week. There’s nothing to lose and no one to beat.</p>
+              <p className="small muted">Stickers come from teaching all five lessons of a week. There’s nothing to lose and no one to beat.</p>
             </section>
   );
   const room = (

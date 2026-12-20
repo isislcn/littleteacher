@@ -109,7 +109,7 @@ input[type='range'] { width: 100%; max-width: 360px; min-height: var(--tap-min);
 .topic-board__line { font-size: 18px; line-height: 1.6; }
 .topic-board__drawing { flex: none; }
 
-.lesson-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.lesson-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .lesson-card { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-lg); padding: 16px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 8px; transition: border-color var(--motion-fast) ease-out; }
 a.lesson-card:hover { border-color: var(--board); }
 .lesson-card.is-locked { border-style: dashed; background: #FBF8F1; }
@@ -184,6 +184,19 @@ a.lesson-card:hover { border-color: var(--board); }
 .bubble-row--right .bubble { border-radius: 16px 4px 16px 16px; }
 .bubble__who { display: block; font-size: 15px; }
 
+/* spell it */
+.spell { align-items: center; text-align: center; }
+.spell__top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.spell__slots { list-style: none; padding: 0; margin: 4px 0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.spell__slot { width: 52px; height: 60px; border-bottom: 4px solid var(--line); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 600; font-size: 40px; color: var(--board); }
+.spell__slot.is-next { border-bottom-color: var(--mustard); }
+.spell__slot.is-filled { border-bottom-color: var(--board); }
+.spell__tiles { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 560px; }
+.spell__tile { width: 60px; height: 60px; border-radius: 14px; border: 2px solid var(--board); background: var(--card); font-family: var(--font-heading); font-weight: 600; font-size: 30px; color: var(--board); }
+.spell__tile:hover { background: #EEF4EC; }
+.spell__tile:disabled { opacity: .3; border-style: dashed; }
+.spell__options { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.spell__option { font-family: var(--font-heading); font-size: 32px; min-width: 150px; min-height: 64px; }
 .garden { align-items: center; text-align: center; }
 .garden__card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .garden__word { font-family: var(--font-heading); font-weight: 600; font-size: 48px; color: var(--board); }
@@ -363,6 +376,10 @@ a.lesson-card:hover { border-color: var(--board); }
   .lesson-grid--phone .lesson-card { padding: 12px; gap: 6px; min-height: 0; }
   .lesson-grid--phone .lesson-card__tile { width: 40px; height: 40px; font-size: 17px; }
   .lesson-grid--phone .lesson-card__name { font-size: 17px; }
+  /* five lessons: compact rows (tile on the left), the odd last card spans the width */
+  .lesson-grid--phone .lesson-card { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 0; align-items: center; align-content: center; }
+  .lesson-grid--phone .lesson-card__tile { grid-row: span 2; }
+  .lesson-grid--phone > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .make-teacher--phone { gap: 12px; }
   .make-teacher--phone .make-teacher__stage { min-height: 0; gap: 8px; }

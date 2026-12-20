@@ -111,6 +111,22 @@ then match the mockups and spec. Tick, change or strike anything below for round
     "coming soon" until then. *Want different dates, or Cold Day open now?*
     The six played weeks for the class pet can now come from five topics plus later weeks.
 
+## F3. Round 1e changes (owner feedback)
+44. **Phonics sounds on their own need recordings.** Browser and Mac speech voices can't say "br"
+    or "sss" by itself. They read the letter names ("bee-ar"). I tested the Mac's voices and
+    phoneme input isn't supported. So Sound Shop can now play a short recorded clip
+    (`soundShop.audio`, files in `public/sounds/`, see `docs/SOUNDS.md`), with an "In words"
+    button beside it. No clips are included yet. *Will a grown-up record them? Five are needed
+    so far: br, sn, sw, v, bl.*
+45. ✅ **Spelling is now a lesson: "Spell It"** (5th lesson, between Sound Shop and Story Time).
+    The child hears a word and builds it from letter tiles. A wrong tile gets a gentle hint and
+    the word is spoken again, with no fail state. Then the class spells it out loud together.
+    Last, a student shows a mistake ("kake") and the child helps choose the right spelling,
+    with a short tip. Words and the friend's mistake are content (`spelling` in each topic).
+46. **Sticker now needs all 5 lessons.** Stickers already earned are kept. Story Time still opens
+    after any 2 other lessons.
+47. On phones the five lesson cards are compact rows, so the whole hub still fits without scrolling.
+
 ## G. Favicon
 32. **Blackboard favicon:** wooden frame, green board, chalk "Aa" (white A, yellow a), chalk on the ledge.
 

@@ -13,12 +13,13 @@
   Future topics are visible as "coming soon" but not playable.
 - Missing a week costs nothing. No "you missed it" messages.
 
-## 3. The four mini-lessons (same shape every week)
+## 3. The five mini-lessons (same shape every week)
 | Lesson | Skill | Interaction |
 |---|---|---|
 | Say Hello | conversation | A short scripted dialogue (4–6 turns). The child picks the teacher's line from 2–3 kind options, taps "Hear it", then a student replies. Optional: record yourself saying the line. |
 | Word Garden | vocabulary | 5 words with drawings. Teach each (hear → say → match picture). Then students ask "What is this?" and the child answers. |
-| Sound Shop | phonics | One target sound. Hear it → sort 4–6 word cards into "has the sound / doesn't". A student makes a mistake; the child chooses a kind correction. |
+| Sound Shop | phonics | One target sound. Hear it (an optional recorded clip of the sound on its own, `soundShop.audio`, plus example words) → sort 4–6 word cards into "has the sound / doesn't". A student makes a mistake; the child chooses a kind correction. |
+| Spell It | spelling | 3 words from the week. Hear the word → build it from letter tiles (with 2–3 extra letters) → spell it out loud with the class (letter names). Then a student shows a spelling with a mistake and the child helps pick the right one. Content: optional `spelling` in the topic JSON. Without it, short Word Garden words are used. |
 | Story Time | reading | A 6–8 page picture story using the week's words; read-along highlighting. Unlocks after any 2 other lessons that week. |
 
 Completion = reaching the end. Wrong choices give a gentle hint and a retry; never a fail state.
@@ -50,7 +51,7 @@ it in the grown-up area with the same sticker + stars-and-wish tools.
 ## 7. Collectibles and unlocks (no currency)
 | Earned by | Reward |
 |---|---|
-| Finishing all 4 lessons of a topic | That topic's sticker in the sticker book |
+| Finishing all 5 lessons of a topic | That topic's sticker in the sticker book |
 | A seasonal topic | Seasonal sticker + a seasonal avatar item (e.g. Santa hat) |
 | Every 3 topic stickers | A classroom decoration (plant, fish tank, rug, globe, bookshelf…) |
 | Week 6 | Class pet (child names it) |

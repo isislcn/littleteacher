@@ -70,7 +70,13 @@
           "type": "string"
         },
         "shape": {
-          "enum": ["loaf", "tree", "ring", "violin", "mug"],
+          "enum": [
+            "loaf",
+            "tree",
+            "ring",
+            "violin",
+            "mug"
+          ],
           "description": "Optional sticker silhouette (see src/components/Sticker.tsx). Leave out for a round sticker."
         }
       }
@@ -236,6 +242,11 @@
         "sayAs": {
           "type": "string",
           "description": "Optional. How the speech voice can say the sound by itself (e.g. \"shh\"). Leave out and \"Hear it\" plays example words instead, because speech voices read letter pairs like \"sn\" as letter names."
+        },
+        "audio": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+\\.(m4a|mp3)$",
+          "description": "Optional. A short recorded clip of the sound on its own, placed in public/sounds/ (e.g. \"br.m4a\"). Speech voices can't say a sound on its own, so this is the way to teach it without a whole word."
         }
       }
     },
@@ -362,6 +373,48 @@
           },
           "text": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "spelling": {
+      "type": "object",
+      "required": [
+        "words"
+      ],
+      "description": "Optional Spell It lesson. Without it, up to 3 short Word Garden words are used and the friend step is skipped.",
+      "properties": {
+        "words": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,8}$"
+          }
+        },
+        "friend": {
+          "type": "object",
+          "required": [
+            "student",
+            "wrote",
+            "word",
+            "tip"
+          ],
+          "description": "A student shows a spelling with a mistake; the teacher helps kindly.",
+          "properties": {
+            "student": {
+              "type": "string"
+            },
+            "wrote": {
+              "type": "string"
+            },
+            "word": {
+              "type": "string"
+            },
+            "tip": {
+              "type": "string"
+            }
           }
         }
       }

@@ -1,4 +1,4 @@
-import type { LessonId } from '../content/types';
+import { LESSON_IDS, type LessonId } from '../content/types';
 import { cleanName, isKindName } from './names';
 
 export type HairStyle = 'short' | 'long' | 'pony' | 'pigtails' | 'braids' | 'curly' | 'longcurly';
@@ -95,7 +95,7 @@ export function defaultSave(): SaveV1 {
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
-const LESSONS: LessonId[] = ['sayHello', 'wordGarden', 'soundShop', 'storyTime'];
+const LESSONS: LessonId[] = LESSON_IDS;
 
 /** Accepts anything (old saves, corrupt JSON, nothing) and always returns a valid SaveV1. */
 export function migrate(raw: unknown): SaveV1 {

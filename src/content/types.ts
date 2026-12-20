@@ -1,6 +1,6 @@
 // Types matching content/schema/topic.schema.json. Keep the two in step.
-export type LessonId = 'sayHello' | 'wordGarden' | 'soundShop' | 'storyTime';
-export const LESSON_IDS: LessonId[] = ['sayHello', 'wordGarden', 'soundShop', 'storyTime'];
+export type LessonId = 'sayHello' | 'wordGarden' | 'soundShop' | 'spelling' | 'storyTime';
+export const LESSON_IDS: LessonId[] = ['sayHello', 'wordGarden', 'soundShop', 'spelling', 'storyTime'];
 
 export interface Choice { text: string; kind?: boolean; hint?: string }
 export interface Turn { speaker: string; line?: string; choices?: Choice[] }
@@ -23,9 +23,13 @@ export interface Topic {
   soundShop: {
     sound: string;
     sayAs?: string;
+    /** A recorded clip of the sound on its own, under public/sounds/ (e.g. "br.m4a"). */
+    audio?: string;
     cards: SoundCard[];
     mistake: { student: string; says: string; replies: Choice[] };
   };
+  /** Optional. Without it, short Word Garden words are used and the friend step is skipped. */
+  spelling?: { words: string[]; friend?: { student: string; wrote: string; word: string; tip: string } };
   storyTime: { title: string; pages: { text: string; picture?: string }[] };
   homework: {
     childPrompt: { type: 'write' | 'draw' | 'record'; prompt: string };

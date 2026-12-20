@@ -9,6 +9,8 @@ import { StudentFace } from '../../components/StudentFace';
 import { STUDENTS, studentById } from '../../content/loader';
 import { shuffle } from '../../game/random';
 import { speak } from '../../audio/speech';
+import { playClip } from '../../audio/clip';
+import { Icon } from '../../components/Icon';
 import { teacherTitle } from '../../state/derived';
 import { useStore } from '../../state/store';
 import type { LessonProps } from './Lesson';
@@ -52,7 +54,12 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
         <div className="shop__board">
           <div className="shop__sound">
             <div className="shop__big" aria-hidden="true">{sound}</div>
-            <SpeakButton text={soundSpeech} onChalk ariaLabel={`Hear the ${sound} sound in words`} />
+            {shop.audio && (
+              <button type="button" className="speak speak--chalk" aria-label={`Hear the ${sound} sound`} onClick={() => playClip(shop.audio!)}>
+                <Icon name="speaker" size={20} /><span>The sound</span>
+              </button>
+            )}
+            <SpeakButton text={soundSpeech} onChalk label={shop.audio ? 'In words' : 'Hear it'} ariaLabel={`Hear the ${sound} sound in words`} />
           </div>
           <div className="shop__main">
             {phase === 0 && (

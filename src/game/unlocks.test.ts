@@ -10,7 +10,7 @@ const seasonal = { id: 'xmas', kind: 'seasonal' as const, sticker: { id: 'xmas' 
 function finish(save: SaveV1, topic: Parameters<typeof completeLesson>[1]) {
   let s = save;
   const all = [];
-  for (const l of ['sayHello', 'wordGarden', 'soundShop', 'storyTime'] as const) {
+  for (const l of ['sayHello', 'wordGarden', 'soundShop', 'spelling', 'storyTime'] as const) {
     const r = completeLesson(s, topic, l, now);
     s = r.save;
     all.push(...r.rewards);
@@ -27,7 +27,7 @@ describe('lessons and unlocks', () => {
     s = completeLesson(s, regular('a'), 'sayHello', now).save;
     expect(isLessonOpen(s, 'a', 'storyTime')).toBe(true);
   });
-  it('gives the topic sticker once all 4 lessons are done, and only once', () => {
+  it('gives the topic sticker once all 5 lessons are done, and only once', () => {
     const { s, rewards } = finish(defaultSave(), regular('a'));
     expect(s.stickers).toEqual(['a']);
     expect(rewards.filter((r) => r.type === 'sticker')).toHaveLength(1);

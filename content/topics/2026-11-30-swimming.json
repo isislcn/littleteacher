@@ -21,8 +21,14 @@
       {
         "speaker": "teacher",
         "choices": [
-          { "text": "Hello, everyone! Please walk. The floor is wet.", "kind": true },
-          { "text": "Run to the water!", "hint": "The floor is wet. What is the safe way to move?" }
+          {
+            "text": "Hello, everyone! Please walk. The floor is wet.",
+            "kind": true
+          },
+          {
+            "text": "Run to the water!",
+            "hint": "The floor is wet. What is the safe way to move?"
+          }
         ]
       },
       {
@@ -32,8 +38,14 @@
       {
         "speaker": "teacher",
         "choices": [
-          { "text": "That is okay, Aiko. We can go slowly, one step at a time.", "kind": true },
-          { "text": "Don't be silly.", "hint": "Aiko feels scared. How can we help her feel brave?" }
+          {
+            "text": "That is okay, Aiko. We can go slowly, one step at a time.",
+            "kind": true
+          },
+          {
+            "text": "Don't be silly.",
+            "hint": "Aiko feels scared. How can we help her feel brave?"
+          }
         ]
       },
       {
@@ -43,46 +55,110 @@
       {
         "speaker": "teacher",
         "choices": [
-          { "text": "I am still learning too! Let's practise together.", "kind": true },
-          { "text": "I can kick my legs and splash. Thank you for asking, Leo!", "kind": true }
+          {
+            "text": "I am still learning too! Let's practise together.",
+            "kind": true
+          },
+          {
+            "text": "I can kick my legs and splash. Thank you for asking, Leo!",
+            "kind": true
+          }
         ]
       }
     ]
   },
   "wordGarden": {
     "words": [
-      { "word": "pool", "picture": "pool" },
-      { "word": "goggles", "picture": "goggles" },
-      { "word": "towel", "picture": "towel" },
-      { "word": "float", "picture": "float" },
-      { "word": "swimsuit", "picture": "swimsuit" }
+      {
+        "word": "pool",
+        "picture": "pool"
+      },
+      {
+        "word": "goggles",
+        "picture": "goggles"
+      },
+      {
+        "word": "towel",
+        "picture": "towel"
+      },
+      {
+        "word": "float",
+        "picture": "float"
+      },
+      {
+        "word": "swimsuit",
+        "picture": "swimsuit"
+      }
     ]
   },
   "soundShop": {
     "sound": "sw",
     "cards": [
-      { "word": "swim", "hasSound": true },
-      { "word": "swan", "hasSound": true },
-      { "word": "sun", "hasSound": false },
-      { "word": "swing", "hasSound": true },
-      { "word": "sweet", "hasSound": true },
-      { "word": "sock", "hasSound": false }
+      {
+        "word": "swim",
+        "hasSound": true
+      },
+      {
+        "word": "swan",
+        "hasSound": true
+      },
+      {
+        "word": "sun",
+        "hasSound": false
+      },
+      {
+        "word": "swing",
+        "hasSound": true
+      },
+      {
+        "word": "sweet",
+        "hasSound": true
+      },
+      {
+        "word": "sock",
+        "hasSound": false
+      }
     ],
     "mistake": {
       "student": "ben",
       "says": "Teacher… I put sun in sw. Is that wrong?",
       "replies": [
-        { "text": "Good try, Ben! Let's listen together: s-u-n. It starts with just s.", "kind": true },
-        { "text": "Thank you for asking. Let's say swim and sun. Do they start the same?", "kind": true }
+        {
+          "text": "Good try, Ben! Let's listen together: s-u-n. It starts with just s.",
+          "kind": true
+        },
+        {
+          "text": "Thank you for asking. Let's say swim and sun. Do they start the same?",
+          "kind": true
+        }
       ]
+    }
+  },
+  "spelling": {
+    "words": [
+      "swim",
+      "pool",
+      "towel"
+    ],
+    "friend": {
+      "student": "leo",
+      "wrote": "pul",
+      "word": "pool",
+      "tip": "Two o's together make the long oo sound: p-o-o-l."
     }
   },
   "storyTime": {
     "title": "Brave Little Splash",
     "pages": [
-      { "text": "Aiko puts on her goggles at the pool." },
-      { "text": "The water is cold. Her teacher holds a float for her." },
-      { "text": "Aiko kicks her legs. Splash! She is swimming!" }
+      {
+        "text": "Aiko puts on her goggles at the pool."
+      },
+      {
+        "text": "The water is cold. Her teacher holds a float for her."
+      },
+      {
+        "text": "Aiko kicks her legs. Splash! She is swimming!"
+      }
     ]
   },
   "homework": {
@@ -101,22 +177,45 @@
           "The water is cold!"
         ],
         "fixes": [
-          { "wrong": "gogles", "right": "goggles", "tip": "two g's in the middle" },
-          { "wrong": "flote", "right": "float", "tip": "\"oa\" makes the long o sound here" }
+          {
+            "wrong": "gogles",
+            "right": "goggles",
+            "tip": "two g's in the middle"
+          },
+          {
+            "wrong": "flote",
+            "right": "float",
+            "tip": "\"oa\" makes the long o sound here"
+          }
         ]
       },
       {
         "student": "ben",
         "type": "wordHunt",
-        "lines": ["swim", "swan", "sun", "swing"],
+        "lines": [
+          "swim",
+          "swan",
+          "sun",
+          "swing"
+        ],
         "fixes": [
-          { "wrong": "sun", "right": "(not an sw word)", "tip": "sun starts with s, then u" }
+          {
+            "wrong": "sun",
+            "right": "(not an sw word)",
+            "tip": "sun starts with s, then u"
+          }
         ]
       }
     ]
   },
   "facts": [
-    { "student": "leo", "text": "Did you know a swan can swim and fly?" },
-    { "student": "aiko", "text": "Did you know we always swim with a grown-up close by? That keeps everyone safe." }
+    {
+      "student": "leo",
+      "text": "Did you know a swan can swim and fly?"
+    },
+    {
+      "student": "aiko",
+      "text": "Did you know we always swim with a grown-up close by? That keeps everyone safe."
+    }
   ]
 }

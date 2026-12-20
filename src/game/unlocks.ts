@@ -1,4 +1,4 @@
-import type { LessonId } from '../content/types';
+import { LESSON_IDS } from '../content/types';
 import type { SaveV1 } from './save';
 import { DECORATIONS, PET_WEEK, STICKERS_PER_DECORATION } from './progress';
 
@@ -11,10 +11,10 @@ export type Reward =
 
 interface TopicLike { id: string; kind: 'regular' | 'seasonal'; sticker: { id: string }; unlocks?: string[] }
 
-const ALL: LessonId[] = ['sayHello', 'wordGarden', 'soundShop', 'storyTime'];
+const ALL = LESSON_IDS;
 
 /** Records a finished lesson and grants any rewards that follow. Pure. */
-export function completeLesson(save: SaveV1, topic: TopicLike, lesson: LessonId, now: Date): { save: SaveV1; rewards: Reward[] } {
+export function completeLesson(save: SaveV1, topic: TopicLike, lesson: (typeof LESSON_IDS)[number], now: Date): { save: SaveV1; rewards: Reward[] } {
   const rewards: Reward[] = [];
   const prev = save.progress[topic.id] ?? { lessonsDone: [], homeworkMarked: [] };
   const already = prev.lessonsDone.includes(lesson);

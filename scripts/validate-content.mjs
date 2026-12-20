@@ -1,5 +1,5 @@
 // Validates every topic JSON against the schema, and checks the schedule index.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -36,6 +36,10 @@ for (const file of files) {
   });
   if (!known(topic.soundShop.mistake.student)) fail(file, 'soundShop.mistake.student unknown');
   if (!topic.soundShop.mistake.replies.some((r) => r.kind)) fail(file, 'soundShop.mistake needs a kind reply');
+  if (topic.soundShop.audio && !existsSync(join(root, '..', 'public', 'sounds', topic.soundShop.audio))) fail(file, `soundShop.audio: public/sounds/${topic.soundShop.audio} not found`);
+  const f = topic.spelling?.friend;
+  if (f && !students.includes(f.student)) fail(file, 'spelling.friend.student unknown');
+  if (f && f.wrote === f.word) fail(file, 'spelling.friend.wrote should differ from the word');
   topic.homework.studentWork.forEach((w, i) => {
     if (!students.includes(w.student)) fail(file, `homework.studentWork[${i}] unknown student`);
   });

@@ -113,6 +113,19 @@
       ]
     }
   },
+  "spelling": {
+    "words": [
+      "bun",
+      "cake",
+      "bread"
+    ],
+    "friend": {
+      "student": "ben",
+      "wrote": "kake",
+      "word": "cake",
+      "tip": "Cake starts with c. The e at the end is quiet, and it makes the a say its name."
+    }
+  },
   "storyTime": {
     "title": "The Little Bun",
     "pages": [

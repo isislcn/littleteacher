@@ -152,6 +152,19 @@
       ]
     }
   },
+  "spelling": {
+    "words": [
+      "star",
+      "snow",
+      "gift"
+    ],
+    "friend": {
+      "student": "noor",
+      "wrote": "sno",
+      "word": "snow",
+      "tip": "Snow ends with ow: s-n-o-w."
+    }
+  },
   "storyTime": {
     "title": "The Snowman's Gift",
     "pages": [
