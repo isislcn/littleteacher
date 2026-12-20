@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="4" width="60" height="50" rx="9" fill="#B98A5E"/>
-  <rect x="7" y="9" width="50" height="40" rx="5" fill="#2E4A3D"/>
-  <g fill="none" stroke="#F3F0E6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M13 42 L21.5 16 L30 42"/>
-    <path d="M16.5 33 H26.5"/>
+  <!-- scaled to leave a margin so the board never touches the edge -->
+  <g transform="translate(32 32) scale(0.84) translate(-32 -32)">
+    <rect x="2" y="4" width="60" height="50" rx="9" fill="#B98A5E"/>
+    <rect x="7" y="9" width="50" height="40" rx="5" fill="#2E4A3D"/>
+    <g fill="none" stroke="#F3F0E6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 42 L21.5 16 L30 42"/>
+      <path d="M16.5 33 H26.5"/>
+    </g>
+    <g fill="none" stroke="#F2C66D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="42" cy="35" r="6.5"/>
+      <path d="M48.5 28 V42"/>
+    </g>
+    <rect x="4" y="54" width="56" height="6" rx="3" fill="#9C7350"/>
+    <rect x="36" y="51" width="13" height="5" rx="2" fill="#F3F0E6"/>
+    <rect x="51" y="51" width="7" height="5" rx="2" fill="#F2C66D"/>
   </g>
-  <g fill="none" stroke="#F2C66D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="42" cy="35" r="6.5"/>
-    <path d="M48.5 28 V42"/>
-  </g>
-  <rect x="4" y="54" width="56" height="6" rx="3" fill="#9C7350"/>
-  <rect x="36" y="51" width="13" height="5" rx="2" fill="#F3F0E6"/>
-  <rect x="51" y="51" width="7" height="5" rx="2" fill="#F2C66D"/>
 </svg>
