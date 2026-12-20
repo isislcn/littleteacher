@@ -22,7 +22,9 @@ describe('migrate', () => {
     expect(s.teacher.skin).toBe(defaultSave().teacher.skin);
     expect(s.teacher.style).toBe('pony');
     expect(s.stickers).toEqual(['x']);
-    expect(s.settings.volume).toBe(0.6);
+    expect(s.settings.volume).toBe(0.9);
+    expect(migrate({ settings: { volume: 0.6 } }).settings.volume).toBe(0.9);
+    expect(migrate({ settings: { volume: 0.3 } }).settings.volume).toBe(0.3);
     expect(s.progress.a.lessonsDone).toEqual(['sayHello']);
   });
   it('drops unkind names', () => {

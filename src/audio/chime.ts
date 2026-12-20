@@ -1,6 +1,6 @@
 // A soft two-note chime made in the browser: no audio files, no network.
 let ctx: AudioContext | null = null;
-let volume = 0.6;
+let volume = 0.9;
 
 export function setChimeVolume(v: number): void {
   volume = v;

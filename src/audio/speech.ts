@@ -1,7 +1,7 @@
 // Web Speech API. Speaks only when called from a tap: never autoplay.
 let chosen: SpeechSynthesisVoice | null = null;
 let preferredURI: string | undefined;
-let volume = 0.6;
+let volume = 0.9;
 
 const synth = (): SpeechSynthesis | null => (typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null);
 
@@ -60,13 +60,17 @@ export interface SpeakOptions {
   onEnd?: () => void;
 }
 
+// Kept so the browser cannot garbage-collect a line mid-sentence (a Chrome/Safari bug
+// that silently stops speech and drops onend).
+let current: SpeechSynthesisUtterance | null = null;
+let pendingTimer: ReturnType<typeof setTimeout> | undefined;
+
 export function speak(text: string, opts: SpeakOptions = {}): void {
   const s = synth();
   if (!s) {
     opts.onEnd?.();
     return;
   }
-  s.cancel();
   const u = new SpeechSynthesisUtterance(text);
   if (!chosen) pickVoice();
   if (chosen) {
@@ -75,13 +79,24 @@ export function speak(text: string, opts: SpeakOptions = {}): void {
   } else u.lang = 'en-GB';
   u.rate = opts.voice?.rate ?? 0.85; // a little slower for early readers
   u.pitch = opts.voice?.pitch ?? 1.0;
-  u.volume = Math.max(0, Math.min(1, volume * (opts.quiet ? 0.6 : 1)));
+  u.volume = Math.max(0, Math.min(1, volume * (opts.quiet ? 0.8 : 1)));
   if (opts.onWord) u.onboundary = (e) => e.name === 'word' && opts.onWord!(e.charIndex);
-  u.onend = () => opts.onEnd?.();
-  u.onerror = () => opts.onEnd?.();
-  s.speak(u);
+  u.onend = () => { if (current === u) current = null; opts.onEnd?.(); };
+  u.onerror = () => { if (current === u) current = null; opts.onEnd?.(); };
+
+  clearTimeout(pendingTimer);
+  const busy = s.speaking || s.pending;
+  if (busy) s.cancel();
+  if (s.paused) s.resume();
+  current = u;
+  // Safari drops a line spoken straight after cancel(), so wait a moment when we
+  // had to stop something. The first tap never waits (iOS needs it inside the tap).
+  if (busy) pendingTimer = setTimeout(() => { if (current === u) s.speak(u); }, 80);
+  else s.speak(u);
 }
 
 export function stopSpeaking(): void {
+  clearTimeout(pendingTimer);
+  current = null;
   synth()?.cancel();
 }

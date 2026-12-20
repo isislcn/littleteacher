@@ -88,7 +88,7 @@ export function defaultSave(): SaveV1 {
     weeksPlayed: [],
     marks: {},
     ownHomework: {},
-    settings: { volume: 0.6 },
+    settings: { volume: 0.9 },
   };
 }
 
@@ -142,7 +142,8 @@ export function migrate(raw: unknown): SaveV1 {
     : [];
 
   const s = isObj(raw.settings) ? raw.settings : {};
-  const volume = typeof s.volume === 'number' && s.volume >= 0 && s.volume <= 1 ? s.volume : base.settings.volume;
+  // 0.6 was the old default and too soft on phone speakers: lift it to the new default.
+  const volume = typeof s.volume === 'number' && s.volume >= 0 && s.volume <= 1 && s.volume !== 0.6 ? s.volume : base.settings.volume;
 
   return {
     version: 1,
