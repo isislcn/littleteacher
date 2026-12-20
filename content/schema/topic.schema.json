@@ -68,6 +68,10 @@
         },
         "ring": {
           "type": "string"
+        },
+        "shape": {
+          "enum": ["loaf", "tree", "ring", "violin", "mug"],
+          "description": "Optional sticker silhouette (see src/components/Sticker.tsx). Leave out for a round sticker."
         }
       }
     },

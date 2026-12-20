@@ -12,7 +12,8 @@
     "id": "bakery",
     "label": "Bakery",
     "tint": "#F6E1B3",
-    "ring": "#E8B44C"
+    "ring": "#E8B44C",
+    "shape": "loaf"
   },
   "sayHello": {
     "setting": "At the bakery counter",
@@ -32,7 +33,7 @@
       },
       {
         "speaker": "ben",
-        "line": "Here you are! That is one pound, please."
+        "line": "Here you are! That is $1, please."
       },
       {
         "speaker": "teacher",
@@ -42,7 +43,7 @@
             "kind": true
           },
           {
-            "text": "Here is one pound. Thank you!",
+            "text": "Here is $1. Thank you!",
             "kind": true
           }
         ]
@@ -70,6 +71,10 @@
       {
         "word": "oven",
         "picture": "oven"
+      },
+      {
+        "word": "croissant",
+        "picture": "croissant"
       }
     ]
   },

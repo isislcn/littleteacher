@@ -40,14 +40,14 @@ soft crayon accents. Flat colours, no gradients or glows. Target device: tablet 
 - **SpeakButton**: outline pill with speaker icon, "Hear it".
 - **Choice** (dialogue reply): full-width left-aligned button, radius 12. Kind option highlighted
   only after choosing, never before.
-- **Sticker**: round, tinted fill + 2 px darker ring; locked = dashed ring, paper fill.
+- **Sticker**: a silhouette of the topic (`sticker.shape`: loaf, tree, ring, violin, mug) filled with the tint, with a 2.6 px ring-coloured outline and details, and the label underneath. Locked = dashed outline of the same shape. With no shape it falls back to round, tinted fill + 2 px darker ring.
 - **PinnedNote**: coloured paper, slight rotation (−2.5° … 2°), coloured pin dot, small caps label.
 - Icons: simple 2 px stroke line icons. No emoji.
 
 ## Avatar SVG (viewBox `-14 -6 84 70`, face circle at 28,28 r26)
 Layer order, back to front:
 0. Back of head (all styles, behind the face): `M-2 30 A30 30 0 0 1 58 30 L58 35 Q58 39 54 39 L2 39 Q-2 39 -2 35 Z`; `short` uses `M-1 30 A29 29 0 0 1 57 30 Q57 35 53 35 L3 35 Q-1 35 -1 30 Z`.
-1. Back hair — `long`: `M3 28 Q2 2 28 2 Q54 2 53 28 L56 60 Q28 64 0 60 Z`; `curly`: circle (28,22,r27) + side circles (4,30,r8), (52,30,r8).
+1. Back hair — `long`: `M3 28 Q2 2 28 2 Q54 2 53 28 L56 60 Q28 64 0 60 Z`; `curly`: a cloud of curl bumps on an arc around the head plus a curly fringe; `longcurly`: a long mane of curl bumps past the shoulders with a middle parting. Each curl gets a small spiral at 18% black for texture (see `Avatar.tsx`).
 2. Tails — right ponytail `M47 12 Q66 10 64 34 Q62 46 56 50 Q58 34 49 22 Z` (+ tie at 50,15);
    left is its mirror `M9 12 Q-10 10 -8 34 Q-6 46 0 50 Q-2 34 7 22 Z`. `pony` = right only; `pigtails` = both.
    `braids` = 4 circles each side (x≈3–4 and 52–53, y 32/40/48/56) + small ties.

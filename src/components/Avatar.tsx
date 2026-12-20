@@ -16,6 +16,39 @@ interface Props {
   glassesColor?: string;
 }
 
+// Curls: round bumps placed along an arc, each with a little spiral drawn on top.
+type Curl = [number, number, number]; // cx, cy, r
+const arc = (cx: number, cy: number, rad: number, from: number, to: number, step: number, r: number): Curl[] => {
+  const out: Curl[] = [];
+  for (let a = from; a <= to + 0.01; a += step) out.push([+(cx + rad * Math.cos((a * Math.PI) / 180)).toFixed(1), +(cy + rad * Math.sin((a * Math.PI) / 180)).toFixed(1), r]);
+  return out;
+};
+// Short curly cloud (top and sides of the head, down to the ears).
+const CURLY_BACK: Curl[] = arc(28, 27, 25, -210, 30, 20, 8);
+const CURLY_FRINGE: Curl[] = [[6, 19, 6], [12, 12, 7], [21, 8, 7.5], [30, 7, 7.5], [39, 9, 7], [46, 13, 7], [51, 20, 6], [17, 15, 5], [27, 14, 5.5], [37, 15, 5], [44, 18, 4.5]];
+// Long curls: a big mane that falls past the shoulders.
+const LONG_BACK: Curl[] = [
+  ...arc(28, 28, 25, -200, 20, 20, 8.5),
+  [-3, 42, 8.5], [0, 51, 8], [-2, 57, 6], [8, 57, 6], [59, 42, 8.5], [56, 51, 8], [58, 57, 6], [48, 57, 6],
+];
+const LONG_FRINGE: Curl[] = [[5, 24, 6], [9, 15, 6.5], [16, 8, 6.5], [24, 5, 6], [32, 5, 6], [40, 8, 6.5], [47, 15, 6.5], [51, 24, 6]];
+
+function Curls({ curls, color, texture = true }: { curls: Curl[]; color: string; texture?: boolean }) {
+  return (
+    <>
+      <g fill={color}>{curls.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} />)}</g>
+      {texture && (
+        <g fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth="1.3" strokeLinecap="round">
+          {curls.map(([x, y, r], i) => {
+            const k = r * 0.45;
+            return <path key={i} d={`M${x - k} ${y} A${k} ${k} 0 1 1 ${x} ${y + k} A${k * 0.5} ${k * 0.5} 0 0 1 ${x - k * 0.3} ${y}`} />;
+          })}
+        </g>
+      )}
+    </>
+  );
+}
+
 // Layering follows docs/DESIGN.md (viewBox -14 -6 84 70, face at 28,28 r26).
 export function Avatar({ look, size = 56, mood = 'happy', label, glassesColor = '#2E4A3D' }: Props) {
   const { skin, hair, style, glasses, extras = [] } = look;
@@ -52,11 +85,16 @@ export function Avatar({ look, size = 56, mood = 'happy', label, glassesColor = 
       <path d={style === 'short' ? 'M-1 30 A29 29 0 0 1 57 30 Q57 35 53 35 L3 35 Q-1 35 -1 30 Z' : 'M-2 30 A30 30 0 0 1 58 30 L58 35 Q58 39 54 39 L2 39 Q-2 39 -2 35 Z'} fill={hair} />
       {style === 'long' && <path d="M3 28 Q2 2 28 2 Q54 2 53 28 L56 60 Q28 64 0 60 Z" fill={hair} />}
       {style === 'curly' && (
-        <g fill={hair}>
-          <circle cx="28" cy="22" r="27" />
-          <circle cx="4" cy="30" r="8" />
-          <circle cx="52" cy="30" r="8" />
-        </g>
+        <>
+          <circle cx="28" cy="25" r="27" fill={hair} />
+          <Curls curls={CURLY_BACK} color={hair} />
+        </>
+      )}
+      {style === 'longcurly' && (
+        <>
+          <path d="M-2 28 Q-2 -2 28 -2 Q58 -2 58 28 L60 54 Q28 63 -4 54 Z" fill={hair} />
+          <Curls curls={LONG_BACK} color={hair} />
+        </>
       )}
       {(style === 'pony' || style === 'pigtails') && (
         <>
@@ -79,7 +117,18 @@ export function Avatar({ look, size = 56, mood = 'happy', label, glassesColor = 
         </>
       )}
       <circle cx="28" cy="28" r="26" fill={skin} />
-      <path d="M1.5 33 Q-1.5 0.5 28 0.5 Q57.5 0.5 54.5 33 Q50 15 28 15 Q6 15 1.5 33Z" fill={hair} />
+      {style === 'curly' ? (
+        <Curls curls={CURLY_FRINGE} color={hair} />
+      ) : style === 'longcurly' ? (
+        <>
+          {/* middle parting: two soft sweeps framing the face, edged with curls */}
+          <path d="M28 1 Q4 1 2 34 Q8 14 28 8 Z" fill={hair} />
+          <path d="M28 1 Q52 1 54 34 Q48 14 28 8 Z" fill={hair} />
+          <Curls curls={LONG_FRINGE} color={hair} />
+        </>
+      ) : (
+        <path d="M1.5 33 Q-1.5 0.5 28 0.5 Q57.5 0.5 54.5 33 Q50 15 28 15 Q6 15 1.5 33Z" fill={hair} />
+      )}
       {(style === 'pony' || style === 'pigtails') && <circle cx="53" cy="16" r="3.2" fill="#E07A5F" />}
       {style === 'pigtails' && <circle cx="3" cy="16" r="3.2" fill="#E07A5F" />}
       {eyes}

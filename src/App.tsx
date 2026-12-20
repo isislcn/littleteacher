@@ -79,7 +79,7 @@ function Rewards() {
   const topic = sticker && topics.find((t) => t.sticker.id === sticker.id);
   return (
     <div className="toast" role="status">
-      {topic && <Sticker label={topic.sticker.label} tint={topic.sticker.tint} ring={topic.sticker.ring} size="sm" />}
+      {topic && <Sticker label={topic.sticker.label} tint={topic.sticker.tint} ring={topic.sticker.ring} shape={topic.sticker.shape} size="sm" />}
       <ul>{state.rewards.map((r, i) => <li key={i}>{rewardText(r, label)}</li>)}</ul>
       <button type="button" className="btn btn--primary" onClick={() => dispatch({ type: 'clearRewards' })}>Lovely, thank you!</button>
     </div>

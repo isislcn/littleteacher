@@ -12,7 +12,8 @@
     "id": "christmas",
     "label": "Christmas",
     "tint": "#F4D3C9",
-    "ring": "#B0482E"
+    "ring": "#B0482E",
+    "shape": "tree"
   },
   "unlocks": [
     "avatar-santa-hat"

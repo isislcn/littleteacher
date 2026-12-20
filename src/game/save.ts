@@ -1,7 +1,7 @@
 import type { LessonId } from '../content/types';
 import { cleanName, isKindName } from './names';
 
-export type HairStyle = 'short' | 'long' | 'pony' | 'pigtails' | 'braids' | 'curly';
+export type HairStyle = 'short' | 'long' | 'pony' | 'pigtails' | 'braids' | 'curly' | 'longcurly';
 export const HAIR_STYLES: { id: HairStyle; label: string }[] = [
   { id: 'short', label: 'Short' },
   { id: 'long', label: 'Long' },
@@ -9,6 +9,7 @@ export const HAIR_STYLES: { id: HairStyle; label: string }[] = [
   { id: 'pigtails', label: 'Two ponytails' },
   { id: 'braids', label: 'Braids' },
   { id: 'curly', label: 'Curly' },
+  { id: 'longcurly', label: 'Long curls' },
 ];
 export const SKINS = ['#F7E0CC', '#F2D5B8', '#D9A877', '#C68B5E', '#8D5A3B', '#5E3B26'];
 export const HAIRS = ['#1F1F2E', '#3B2A20', '#7A4B2A', '#C98B3C', '#B0482E', '#8C8C8C'];

@@ -1,0 +1,122 @@
+{
+  "id": "swimming",
+  "title": "Swimming Class",
+  "kind": "regular",
+  "weekOf": "2026-11-30",
+  "blackboard": {
+    "sound": "sw",
+    "phrase": "Please walk. The floor is wet.",
+    "drawing": "pool"
+  },
+  "sticker": {
+    "id": "swimming",
+    "label": "Swimming",
+    "tint": "#CFE6F2",
+    "ring": "#3A7CA5",
+    "shape": "ring"
+  },
+  "sayHello": {
+    "setting": "At the swimming pool",
+    "turns": [
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "Hello, everyone! Please walk. The floor is wet.", "kind": true },
+          { "text": "Run to the water!", "hint": "The floor is wet. What is the safe way to move?" }
+        ]
+      },
+      {
+        "speaker": "aiko",
+        "line": "Teacher, I am a bit scared of the water."
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "That is okay, Aiko. We can go slowly, one step at a time.", "kind": true },
+          { "text": "Don't be silly.", "hint": "Aiko feels scared. How can we help her feel brave?" }
+        ]
+      },
+      {
+        "speaker": "leo",
+        "line": "Teacher, can you swim like a fish?"
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "I am still learning too! Let's practise together.", "kind": true },
+          { "text": "I can kick my legs and splash. Thank you for asking, Leo!", "kind": true }
+        ]
+      }
+    ]
+  },
+  "wordGarden": {
+    "words": [
+      { "word": "pool", "picture": "pool" },
+      { "word": "goggles", "picture": "goggles" },
+      { "word": "towel", "picture": "towel" },
+      { "word": "float", "picture": "float" },
+      { "word": "swimsuit", "picture": "swimsuit" }
+    ]
+  },
+  "soundShop": {
+    "sound": "sw",
+    "cards": [
+      { "word": "swim", "hasSound": true },
+      { "word": "swan", "hasSound": true },
+      { "word": "sun", "hasSound": false },
+      { "word": "swing", "hasSound": true },
+      { "word": "sweet", "hasSound": true },
+      { "word": "sock", "hasSound": false }
+    ],
+    "mistake": {
+      "student": "ben",
+      "says": "Teacher… I put sun in sw. Is that wrong?",
+      "replies": [
+        { "text": "Good try, Ben! Let's listen together: s-u-n. It starts with just s.", "kind": true },
+        { "text": "Thank you for asking. Let's say swim and sun. Do they start the same?", "kind": true }
+      ]
+    }
+  },
+  "storyTime": {
+    "title": "Brave Little Splash",
+    "pages": [
+      { "text": "Aiko puts on her goggles at the pool." },
+      { "text": "The water is cold. Her teacher holds a float for her." },
+      { "text": "Aiko kicks her legs. Splash! She is swimming!" }
+    ]
+  },
+  "homework": {
+    "childPrompt": {
+      "type": "draw",
+      "prompt": "Draw yourself at the swimming pool. Write one thing you can do in the water."
+    },
+    "studentWork": [
+      {
+        "student": "leo",
+        "type": "write",
+        "lines": [
+          "I go to the pool on Monday.",
+          "I put on my gogles.",
+          "I can swim with a flote.",
+          "The water is cold!"
+        ],
+        "fixes": [
+          { "wrong": "gogles", "right": "goggles", "tip": "two g's in the middle" },
+          { "wrong": "flote", "right": "float", "tip": "\"oa\" makes the long o sound here" }
+        ]
+      },
+      {
+        "student": "ben",
+        "type": "wordHunt",
+        "lines": ["swim", "swan", "sun", "swing"],
+        "fixes": [
+          { "wrong": "sun", "right": "(not an sw word)", "tip": "sun starts with s, then u" }
+        ]
+      }
+    ]
+  },
+  "facts": [
+    { "student": "leo", "text": "Did you know a swan can swim and fly?" },
+    { "student": "aiko", "text": "Did you know we always swim with a grown-up close by? That keeps everyone safe." }
+  ]
+}

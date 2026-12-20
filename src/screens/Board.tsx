@@ -35,8 +35,8 @@ export function Board() {
                 <span className="small muted">{got.length} of {Math.max(BOOK_SLOTS, topics.length)}</span>
               </div>
               <div className="sticker-grid">
-                {got.map((t) => <Sticker key={t.id} label={t.sticker.label} tint={t.sticker.tint} ring={t.sticker.ring} />)}
-                {notYet.map((t) => <Sticker key={t.id} label={playable(t) ? t.sticker.label : 'Soon'} locked />)}
+                {got.map((t) => <Sticker key={t.id} label={t.sticker.label} tint={t.sticker.tint} ring={t.sticker.ring} shape={t.sticker.shape} />)}
+                {notYet.map((t) => <Sticker key={t.id} label={playable(t) ? t.sticker.label : 'Soon'} shape={t.sticker.shape} locked />)}
                 {Array.from({ length: empty }, (_, i) => <Sticker key={`e${i}`} label="Later" locked />)}
               </div>
               <p className="small muted">Stickers come from teaching all four lessons of a week. There’s nothing to lose and no one to beat.</p>

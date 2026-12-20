@@ -25,6 +25,8 @@ npm run build && npm run preview
 1. Copy a file in `content/topics/`, rename it `YYYY-MM-DD-name.json` (the Monday of that week).
 2. Change the words, dialogue, sound, story and homework. Pictures are icon ids
    (see `src/components/Icon.tsx`) or image files placed in `public/pictures/`.
+   Pick a sticker silhouette with `sticker.shape` (loaf, tree, ring, violin, mug) or leave it out
+   for a round sticker.
 3. Add it to `content/topics/index.json`.
 4. Run `npm run validate:content`, then push to `main`. GitHub Actions deploys it.
 

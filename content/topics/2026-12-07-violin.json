@@ -1,0 +1,121 @@
+{
+  "id": "violin",
+  "title": "Violin Class",
+  "kind": "regular",
+  "weekOf": "2026-12-07",
+  "blackboard": {
+    "sound": "v",
+    "phrase": "Please open your violin case gently.",
+    "drawing": "violin"
+  },
+  "sticker": {
+    "id": "violin",
+    "label": "Violin",
+    "tint": "#F1D9BF",
+    "ring": "#9A5B2E",
+    "shape": "violin"
+  },
+  "sayHello": {
+    "setting": "In the music room",
+    "turns": [
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "Good morning! Please open your violin cases gently.", "kind": true },
+          { "text": "Take out your violins now!", "hint": "What magic word can we add?" }
+        ]
+      },
+      {
+        "speaker": "harry",
+        "line": "Teacher, my violin makes a squeaky sound!"
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "That is okay, Harry! Squeaks help us learn. Let's try again slowly.", "kind": true },
+          { "text": "Stop that noise.", "hint": "Harry is trying hard. How can we help him keep going?" }
+        ]
+      },
+      {
+        "speaker": "noor",
+        "line": "Can you play a song for us, Teacher?"
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "Yes, please listen! Then we can play it together.", "kind": true },
+          { "text": "Let's play it together, one note at a time.", "kind": true }
+        ]
+      }
+    ]
+  },
+  "wordGarden": {
+    "words": [
+      { "word": "violin", "picture": "violin" },
+      { "word": "bow", "picture": "bow" },
+      { "word": "note", "picture": "note" },
+      { "word": "case", "picture": "case" },
+      { "word": "music stand", "picture": "stand" }
+    ]
+  },
+  "soundShop": {
+    "sound": "v",
+    "cards": [
+      { "word": "violin", "hasSound": true },
+      { "word": "van", "hasSound": true },
+      { "word": "fan", "hasSound": false },
+      { "word": "vest", "hasSound": true },
+      { "word": "vet", "hasSound": true },
+      { "word": "fish", "hasSound": false }
+    ],
+    "mistake": {
+      "student": "sam",
+      "says": "Teacher… I put fan in v. Is that wrong?",
+      "replies": [
+        { "text": "Good try, Sam! Let's feel it: v buzzes on your lip, f is just air. Fan starts with f.", "kind": true },
+        { "text": "Thank you for asking. Let's all say van and fan. Can you hear the buzz?", "kind": true }
+      ]
+    }
+  },
+  "storyTime": {
+    "title": "The Squeaky Violin",
+    "pages": [
+      { "text": "Harry opens his violin case." },
+      { "text": "He moves the bow. Squeak! Harry laughs." },
+      { "text": "He tries again, slowly. Now it sings a happy note!" }
+    ]
+  },
+  "homework": {
+    "childPrompt": {
+      "type": "write",
+      "prompt": "What music do you like? Write 2 sentences."
+    },
+    "studentWork": [
+      {
+        "student": "harry",
+        "type": "write",
+        "lines": [
+          "I play the vilin.",
+          "I hold the bow gently.",
+          "Music makes me hapy."
+        ],
+        "fixes": [
+          { "wrong": "vilin", "right": "violin", "tip": "vi-o-lin: three parts" },
+          { "wrong": "hapy", "right": "happy", "tip": "two p's" }
+        ]
+      },
+      {
+        "student": "noor",
+        "type": "wordHunt",
+        "lines": ["van", "vest", "fan", "vet"],
+        "fixes": [
+          { "wrong": "fan", "right": "(not a v word)", "tip": "fan starts with f: no buzz" }
+        ]
+      }
+    ]
+  },
+  "facts": [
+    { "student": "noor", "text": "Did you know a violin has four strings?" },
+    { "student": "harry", "text": "Did you know a violin bow is often made with horse hair?" }
+  ]
+}

@@ -86,6 +86,31 @@ then match the mockups and spec. Tick, change or strike anything below for round
     "br"/"sn" as letter names. An optional `soundShop.sayAs` (e.g. "shh") can add the sound on its own.
 36. ✅ **Today's phrase text stays visible** on the phone hub, with a small "Hear it" button.
 
+## F2. Round 1d changes (owner feedback)
+37. **Speech made sturdier and louder.** Speech is only stopped when something is playing, then the
+    next line starts a moment later (Safari drops lines spoken straight after a stop). The volume now
+    starts at 90% (it was 60%), and quiet students speak at 80%. *Still silent on any device? Tell us which one.*
+38. **Favicon** has a margin on every side. **Social preview** shows the blackboard and chalk words, with no faces.
+39. ✅ **Curly hair is really curly**, like the owner's reference pictures. "Curly" is a cloud of
+    springy curls with a curly fringe, and a new **"Long curls"** style falls past the shoulders.
+    Leo (a student) uses "Curly".
+40. ✅ **Money is in dollars**: "That is $1, please." (Content still uses British spelling: Mum, favourite.)
+    *Is dollars + British spelling the mix you want, or should spelling become American too?*
+41. ✅ **Stickers are shaped like their topic**, set in content with `sticker.shape`: loaf (Bakery),
+    tree (Christmas), swim ring (Swimming), violin (Violin), warm mug (Cold Day). Stickers not
+    earned yet show the same shape as a dashed outline. A new shape needs a small code change
+    in `src/components/Sticker.tsx`.
+42. ✅ **Croissant** added to the Bakery Word Garden (6 words now).
+43. ✅ **Three new classes:**
+    - **Swimming Class** (sound **sw**): walk safely on a wet floor, and help a scared friend feel brave.
+    - **Violin Class** (sound **v**): the class feels the buzz in v but not in f. A squeaky violin is part of learning.
+    - **Caring on a Cold Day** (sound **bl**): pretend play at home (offer a blanket, make tea),
+      with Grandpa as the pretend family member, and "How do YOU help your family?"
+    *Dates:* Swimming is the week of 30 Nov and Violin the week of 7 Dec, so both can be played
+    now as earlier weeks. Cold Day is the week of 28 Dec, right after Christmas, and shows
+    "coming soon" until then. *Want different dates, or Cold Day open now?*
+    The six played weeks for the class pet can now come from five topics plus later weeks.
+
 ## G. Favicon
 32. **Blackboard favicon:** wooden frame, green board, chalk "Aa" (white A, yellow a), chalk on the ledge.
 
@@ -96,4 +121,4 @@ then match the mockups and spec. Tick, change or strike anything below for round
 - More weeks of content (ideas are listed in `content/topics/index.json`).
 - Export/backup of progress (everything is device-only, so a new device starts fresh).
 - Repo social preview image: GitHub needs it uploaded by hand
-  (Settings › General › Social preview → `public/social-preview.png`).
+  (Settings › General › Social preview → `public/social-preview.png`, the PNG, not the HTML source in `design/`).

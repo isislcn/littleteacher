@@ -1,0 +1,121 @@
+{
+  "id": "cold-day",
+  "title": "Caring on a Cold Day",
+  "kind": "regular",
+  "weekOf": "2026-12-28",
+  "blackboard": {
+    "sound": "bl",
+    "phrase": "Would you like a warm blanket?",
+    "drawing": "blanket"
+  },
+  "sticker": {
+    "id": "cold-day",
+    "label": "Cosy",
+    "tint": "#F4D9CF",
+    "ring": "#B0482E",
+    "shape": "mug"
+  },
+  "sayHello": {
+    "setting": "Pretend play: a snowy day at home",
+    "turns": [
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "You look cold, Grandpa. Would you like a warm blanket?", "kind": true },
+          { "text": "Get a blanket.", "hint": "How can we offer help kindly?" }
+        ]
+      },
+      {
+        "speaker": "noor",
+        "line": "Thank you, dear. Could I have a cup of tea, please?"
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "Of course! Here you are. Be careful, it is hot.", "kind": true },
+          { "text": "No. I am busy.", "hint": "Grandpa asked nicely. How can we help him?" }
+        ]
+      },
+      {
+        "speaker": "ben",
+        "line": "Teacher, how do YOU help your family when it is cold?"
+      },
+      {
+        "speaker": "teacher",
+        "choices": [
+          { "text": "What a kind question, Ben! I help make hot soup for everyone.", "kind": true },
+          { "text": "I check that everyone is warm and cosy.", "kind": true }
+        ]
+      }
+    ]
+  },
+  "wordGarden": {
+    "words": [
+      { "word": "blanket", "picture": "blanket" },
+      { "word": "scarf", "picture": "scarf" },
+      { "word": "soup", "picture": "soup" },
+      { "word": "mittens", "picture": "mittens" },
+      { "word": "tea", "picture": "tea" }
+    ]
+  },
+  "soundShop": {
+    "sound": "bl",
+    "cards": [
+      { "word": "blanket", "hasSound": true },
+      { "word": "blue", "hasSound": true },
+      { "word": "ball", "hasSound": false },
+      { "word": "blow", "hasSound": true },
+      { "word": "black", "hasSound": true },
+      { "word": "bed", "hasSound": false }
+    ],
+    "mistake": {
+      "student": "aiko",
+      "says": "Teacher… I put ball in bl. Is that wrong?",
+      "replies": [
+        { "text": "Good try, Aiko! Let's listen together: b-a-ll. It starts with just b.", "kind": true },
+        { "text": "Thank you for asking. Let's say blue and ball. Do they start the same?", "kind": true }
+      ]
+    }
+  },
+  "storyTime": {
+    "title": "A Warm Blanket",
+    "pages": [
+      { "text": "Snow falls outside. It is a cold day." },
+      { "text": "Noor sees that Grandpa is cold. She brings him a warm blanket." },
+      { "text": "They share hot soup together. Now everyone feels cosy." }
+    ]
+  },
+  "homework": {
+    "childPrompt": {
+      "type": "draw",
+      "prompt": "Draw how you help someone in your family on a cold day. Write: I help by ___."
+    },
+    "studentWork": [
+      {
+        "student": "aiko",
+        "type": "write",
+        "lines": [
+          "On a cold day I make tea for my granma.",
+          "I give my brother my scarf.",
+          "We are warm and cosy togehter."
+        ],
+        "fixes": [
+          { "wrong": "granma", "right": "grandma", "tip": "grand + ma: there is a quiet d" },
+          { "wrong": "togehter", "right": "together", "tip": "to-ge-ther" }
+        ]
+      },
+      {
+        "student": "sam",
+        "type": "wordHunt",
+        "lines": ["blue", "blow", "bed", "black"],
+        "fixes": [
+          { "wrong": "bed", "right": "(not a bl word)", "tip": "bed starts with b, then e" }
+        ]
+      }
+    ]
+  },
+  "facts": [
+    { "student": "ben", "text": "Did you know mittens can be warmer than gloves? Your fingers keep each other warm!" },
+    { "student": "noor", "text": "Did you know a kind word can make someone feel warm inside?" }
+  ]
+}

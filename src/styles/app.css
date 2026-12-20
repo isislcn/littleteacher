@@ -267,6 +267,11 @@ a.lesson-card:hover { border-color: var(--board); }
 .sticker { aspect-ratio: 1 / 1; border-radius: 999px; border: 2px solid; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.1; padding: 4px; color: var(--ink); }
 .sticker.is-locked { background: #FBF8F1; border: 2px dashed #C9BDA6; color: #6B665C; }
 .sticker--sm { width: 64px; }
+.sticker--shaped { aspect-ratio: auto; border: 0; border-radius: 0; background: none; padding: 0; flex-direction: column; gap: 2px; }
+.sticker--shaped.is-locked { background: none; border: 0; }
+.sticker--shaped svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 1.5px 0 rgba(60, 50, 30, .18)); }
+.sticker--shaped.is-locked svg { filter: none; }
+.sticker--shaped.sticker--sm { width: 64px; }
 .decor { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .decor__item { background: var(--card); border-radius: 12px; padding: 10px; text-align: center; font-size: var(--text-sm); display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .decor__item.is-locked { background: #FBF8F1; border: 2px dashed #C9BDA6; color: var(--ink-muted); }

@@ -16,7 +16,7 @@ export interface Topic {
   kind: 'regular' | 'seasonal';
   weekOf: string;
   blackboard?: { sound?: string; phrase?: string; drawing?: string };
-  sticker: { id: string; label: string; tint: string; ring: string };
+  sticker: { id: string; label: string; tint: string; ring: string; shape?: string };
   unlocks?: string[];
   sayHello: { setting: string; turns: Turn[] };
   wordGarden: { words: Word[] };
