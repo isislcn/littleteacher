@@ -34,7 +34,7 @@ export default defineConfig({
   plugins: [react(), cspPlugin()],
   build: { assetsInlineLimit: 0 },
   test: {
-    environment: 'jsdom',
+    environment: 'node', // src/game is pure logic; use 'jsdom' per-file for component tests
     include: ['src/**/*.test.{ts,tsx}'],
   },
 });
