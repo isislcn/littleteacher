@@ -46,12 +46,13 @@ soft crayon accents. Flat colours, no gradients or glows. Target device: tablet 
 
 ## Avatar SVG (viewBox `-14 -6 84 70`, face circle at 28,28 r26)
 Layer order, back to front:
+0. Back of head (all styles, behind the face): `M-2 30 A30 30 0 0 1 58 30 L58 35 Q58 39 54 39 L2 39 Q-2 39 -2 35 Z`; `short` uses `M-1 30 A29 29 0 0 1 57 30 Q57 35 53 35 L3 35 Q-1 35 -1 30 Z`.
 1. Back hair — `long`: `M3 28 Q2 2 28 2 Q54 2 53 28 L56 60 Q28 64 0 60 Z`; `curly`: circle (28,22,r27) + side circles (4,30,r8), (52,30,r8).
 2. Tails — right ponytail `M47 12 Q66 10 64 34 Q62 46 56 50 Q58 34 49 22 Z` (+ tie at 50,15);
    left is its mirror `M9 12 Q-10 10 -8 34 Q-6 46 0 50 Q-2 34 7 22 Z`. `pony` = right only; `pigtails` = both.
    `braids` = 4 circles each side (x≈3–4 and 52–53, y 32/40/48/56) + small ties.
 3. Face circle (skin).
-4. Fringe cap (all styles): `M6 26 Q8 4 28 4 Q48 4 50 26 Q44 14 28 14 Q12 14 6 26Z`.
+4. Fringe cap (all styles): `M1.5 33 Q-1.5 0.5 28 0.5 Q57.5 0.5 54.5 33 Q50 15 28 15 Q6 15 1.5 33Z` (meets the face edge so no skin shows above it).
 5. Eyes (20,30) and (36,30) r2.6; smile `M20 39 Q28 45 36 39`.
 6. Extras: glasses (two r6.5 circles + bridge), hats, etc.
 

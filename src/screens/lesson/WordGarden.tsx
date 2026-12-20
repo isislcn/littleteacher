@@ -42,7 +42,7 @@ export function WordGarden({ topic, onDone, setStep }: LessonProps) {
       <section className="panel garden">
         <p className="muted">Now your class asks you questions. Question {qi + 1} of {questions.length}.</p>
         <Bubble who={asker.name} face={<StudentFace student={asker} mood={thanks ? 'proud' : moods[asker.id]} size={68} />} tint="#E6F0F6">
-          {thanks ? '“Thank you, Teacher!”' : '“What is this?”'} <SpeakButton text={thanks ? 'Thank you, Teacher!' : 'What is this?'} small label="" />
+          {thanks ? '“Thank you, Teacher!”' : '“What is this?”'} <SpeakButton text={thanks ? 'Thank you, Teacher!' : 'What is this?'} small label="" voice={asker.voice} />
         </Bubble>
         <div className="garden__picture"><Picture id={q.picture} size={pic} color="#2E4A3D" label="A picture" /></div>
         {!thanks ? (

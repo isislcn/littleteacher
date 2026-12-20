@@ -50,8 +50,12 @@ export function initSpeech(onVoices?: () => void): void {
   });
 }
 
+export interface VoiceStyle { pitch?: number; rate?: number }
+
 export interface SpeakOptions {
   quiet?: boolean;
+  /** Who is talking. Omit for the teacher / narrator. */
+  voice?: VoiceStyle;
   onWord?: (charIndex: number) => void;
   onEnd?: () => void;
 }
@@ -69,8 +73,8 @@ export function speak(text: string, opts: SpeakOptions = {}): void {
     u.voice = chosen;
     u.lang = chosen.lang;
   } else u.lang = 'en-GB';
-  u.rate = 0.85; // a little slower for early readers
-  u.pitch = 1.05;
+  u.rate = opts.voice?.rate ?? 0.85; // a little slower for early readers
+  u.pitch = opts.voice?.pitch ?? 1.0;
   u.volume = Math.max(0, Math.min(1, volume * (opts.quiet ? 0.6 : 1)));
   if (opts.onWord) u.onboundary = (e) => e.name === 'word' && opts.onWord!(e.charIndex);
   u.onend = () => opts.onEnd?.();

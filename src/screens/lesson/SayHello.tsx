@@ -77,13 +77,13 @@ export function SayHello({ topic, onDone, setStep }: LessonProps) {
           const shy = moods[st.id] === 'shy';
           return (
             <Bubble key={`${s.speaker}-${s.text}`} who={`${st.name}${shy ? ' (quietly)' : ''}`} face={<StudentFace student={st} mood={moods[st.id]} size={68} />} tint="#E6F0F6">
-              <span className={shy ? 'quiet' : ''}>“{s.text}”</span> <SpeakButton text={s.text} small label="" quiet={shy} />
+              <span className={shy ? 'quiet' : ''}>“{s.text}”</span> <SpeakButton text={s.text} small label="" quiet={shy} voice={st.voice} />
             </Bubble>
           );
         })}
         {factStage !== 'none' && fact && factStudent && (
           <Bubble who={`${factStudent.name} teaches you`} face={<StudentFace student={factStudent} mood="excited" size={68} />} tint="#FFF1CC">
-            “{fact.text}” <SpeakButton text={fact.text} small label="" />
+            “{fact.text}” <SpeakButton text={fact.text} small label="" voice={factStudent.voice} />
           </Bubble>
         )}
         <div ref={endRef} />

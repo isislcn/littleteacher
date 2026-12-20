@@ -166,7 +166,7 @@ function MarkStudent({ topic, index, phone, onDone }: { topic: Topic; index: num
         <div className="paper__head">
           {s && <StudentFace student={s} size={44} mood={mark ? 'proud' : 'happy'} />}
           <span>{name} · {topic.title} · {TASK[w.type]}</span>
-          <SpeakButton text={w.lines.join(' ')} small label="Hear it" />
+          <SpeakButton text={w.lines.join(' ')} small label="Hear it" voice={s?.voice} />
         </div>
         {w.type === 'wordHunt' ? (
           <ul className="paper__hunt">{w.lines.map((l, i) => <li key={i}>{renderLine(l)}</li>)}</ul>
@@ -221,7 +221,7 @@ function MarkStudent({ topic, index, phone, onDone }: { topic: Topic; index: num
         <section className="homework__step panel given">
           {s && <StudentFace student={s} size={110} mood="proud" />}
           <p className="h-md board-green" aria-live="polite">{name} is so happy!</p>
-          <p>“Thank you, Teacher!” <SpeakButton text="Thank you, Teacher!" small label="" /></p>
+          <p>“Thank you, Teacher!” <SpeakButton text="Thank you, Teacher!" small label="" voice={s?.voice} /></p>
           <div className="paper__stickers">{mark.stickers.map((st) => <span key={st} className="stamp">{st}!</span>)}</div>
           <div className="row">{pinBtn}<button type="button" className="btn btn--outline" onClick={onDone}>All homework</button></div>
         </section>

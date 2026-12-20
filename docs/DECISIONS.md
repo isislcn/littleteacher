@@ -4,12 +4,10 @@ Guiding rule for every call: **protect the little ones first** (privacy, calm, k
 then match the mockups and spec. Tick, change or strike anything below for round 2.
 
 ## A. The three open questions from CLAUDE.md
-1. **English variant → British.** Content was already British (Mum, favourite, colour); the voice
-   prefers `en-GB`, then other English voices. *Switch to American?*
+1. ✅ **English variant → British** (confirmed by owner). The voice prefers `en-GB`, then other English voices.
 2. **Seasonal topics → Christmas only for now.** *Add a neutral "Winter Holidays" week alongside or instead?*
 3. **Grown-up gate → a sum written in words** ("What is fifteen times four?"), typed as a number.
-   Hard for a 7-year-old, no PIN to forget or leak. Unlocks until the page is reloaded.
-   *Prefer a PIN, or hold-to-open?*
+   Hard for a 7-year-old, no PIN to forget or leak. Unlocks until the page is reloaded. ✅ Confirmed by owner.
 
 ## B. Privacy and safety
 4. **Zero external requests.** Fonts are bundled (`@fontsource`) instead of Google Fonts; a
@@ -43,7 +41,7 @@ then match the mockups and spec. Tick, change or strike anything below for round
 16. **Current topic** = the latest topic whose week (Monday start, local time) has begun. In a gap
     week the last topic stays current; before the first week, the first topic is playable.
     Today (Sun 20 Dec 2026) is **Bakery**; **Christmas opens Monday 21 Dec**.
-17. **Class pet** arrives after **6 different weeks played** (the spec said "Week 6").
+17. ✅ **Class pet** arrives after **6 different weeks played** (confirmed by owner).
 18. **Decorations** every 3 topic stickers, in order: plant, fish tank, rug, globe, bookshelf,
     lamp, clock, easel.
 19. **Santa hat** unlocks when all 4 Christmas lessons are done; worn from "Make your teacher".
@@ -78,10 +76,20 @@ then match the mockups and spec. Tick, change or strike anything below for round
 31. **Known gaps:** turning a phone sideways crosses into the tablet layout and resets a half-done
     homework marking. Phone landscape scrolls. The notice-board archive album is desktop/tablet only.
 
-## F. Favicon
+## F. Round 1c changes (owner feedback)
+33. **Hair covers the whole head.** Every hair style now has a back-of-head layer, and the fringe meets
+    the edge of the face, so no skin shows above it. Ponytail ties are drawn on top as clips.
+34. **Each speaker has their own voice.** The teacher uses the normal voice. Each student's pitch
+    and speed are set in `content/students.json` (`voice`), so children sound younger than the
+    teacher and different from each other. *Want different settings for any student?*
+35. **Sound Shop "Hear it" plays real words** ("bread… brick… brush.") because speech voices read
+    "br"/"sn" as letter names. An optional `soundShop.sayAs` (e.g. "shh") can add the sound on its own.
+36. ✅ **Today's phrase text stays visible** on the phone hub, with a small "Hear it" button.
+
+## G. Favicon
 32. **Blackboard favicon:** wooden frame, green board, chalk "Aa" (white A, yellow a), chalk on the ledge.
 
-## G. Left for round 2 (not built)
+## H. Left for round 2 (not built)
 - Real illustrations for words and story pages (only simple line icons now).
 - Voice recording (see 5). Drag-and-drop pins (see 22).
 - Free-text "two stars and a wish" for grown-ups marking the child's work.

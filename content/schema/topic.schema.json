@@ -228,6 +228,10 @@
               }
             }
           }
+        },
+        "sayAs": {
+          "type": "string",
+          "description": "Optional. How the speech voice can say the sound by itself (e.g. \"shh\"). Leave out and \"Hear it\" plays example words instead, because speech voices read letter pairs like \"sn\" as letter names."
         }
       }
     },

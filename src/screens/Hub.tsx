@@ -49,9 +49,13 @@ export function Hub() {
           <div className="topic-board__kicker">{current.kind === 'seasonal' ? 'Seasonal topic' : 'This week’s topic'}</div>
           <h2 className="topic-board__title">{current.title}</h2>
           <p className="topic-board__line">
-            Sound: <b className="chalk-accent">{current.soundShop.sound}</b>
-            {current.blackboard?.phrase && <> · <SpeakButton text={current.blackboard.phrase} onChalk small label="Today’s phrase" /></>}
+            Today’s sound: <b className="chalk-accent">{current.soundShop.sound}</b>{soundWords.length > 0 && <> — {soundWords.join(', ')}</>}
           </p>
+          {current.blackboard?.phrase && (
+            <p className="topic-board__line topic-board__phrase">
+              <i>“{current.blackboard.phrase}”</i> <SpeakButton text={current.blackboard.phrase} onChalk small label="" ariaLabel={`Hear today’s phrase: ${current.blackboard.phrase}`} />
+            </p>
+          )}
         </Blackboard>
         <div className="lesson-grid lesson-grid--phone">
           {LESSON_IDS.map((id) => {

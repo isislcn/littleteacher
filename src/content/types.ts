@@ -22,6 +22,7 @@ export interface Topic {
   wordGarden: { words: Word[] };
   soundShop: {
     sound: string;
+    sayAs?: string;
     cards: SoundCard[];
     mistake: { student: string; says: string; replies: Choice[] };
   };
@@ -40,6 +41,7 @@ export interface Student {
   hair: string;
   style: string;
   personality: string;
+  voice?: { pitch?: number; rate?: number };
 }
 
 export type Mood = 'happy' | 'sleepy' | 'shy' | 'excited' | 'wiggly' | 'curious';

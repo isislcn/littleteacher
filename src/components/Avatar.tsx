@@ -48,6 +48,8 @@ export function Avatar({ look, size = 56, mood = 'happy', label, glassesColor = 
 
   return (
     <svg width={size} height={size * (70 / 84)} viewBox="-14 -6 84 70" {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+      {/* back of the head: every style has hair behind the face */}
+      <path d={style === 'short' ? 'M-1 30 A29 29 0 0 1 57 30 Q57 35 53 35 L3 35 Q-1 35 -1 30 Z' : 'M-2 30 A30 30 0 0 1 58 30 L58 35 Q58 39 54 39 L2 39 Q-2 39 -2 35 Z'} fill={hair} />
       {style === 'long' && <path d="M3 28 Q2 2 28 2 Q54 2 53 28 L56 60 Q28 64 0 60 Z" fill={hair} />}
       {style === 'curly' && (
         <g fill={hair}>
@@ -59,13 +61,11 @@ export function Avatar({ look, size = 56, mood = 'happy', label, glassesColor = 
       {(style === 'pony' || style === 'pigtails') && (
         <>
           <path d="M47 12 Q66 10 64 34 Q62 46 56 50 Q58 34 49 22 Z" fill={hair} />
-          <circle cx="50" cy="15" r="3" fill="#E07A5F" />
         </>
       )}
       {style === 'pigtails' && (
         <>
           <path d="M9 12 Q-10 10 -8 34 Q-6 46 0 50 Q-2 34 7 22 Z" fill={hair} />
-          <circle cx="6" cy="15" r="3" fill="#E07A5F" />
         </>
       )}
       {style === 'braids' && (
@@ -79,7 +79,9 @@ export function Avatar({ look, size = 56, mood = 'happy', label, glassesColor = 
         </>
       )}
       <circle cx="28" cy="28" r="26" fill={skin} />
-      <path d="M6 26 Q8 4 28 4 Q48 4 50 26 Q44 14 28 14 Q12 14 6 26Z" fill={hair} />
+      <path d="M1.5 33 Q-1.5 0.5 28 0.5 Q57.5 0.5 54.5 33 Q50 15 28 15 Q6 15 1.5 33Z" fill={hair} />
+      {(style === 'pony' || style === 'pigtails') && <circle cx="53" cy="16" r="3.2" fill="#E07A5F" />}
+      {style === 'pigtails' && <circle cx="3" cy="16" r="3.2" fill="#E07A5F" />}
       {eyes}
       {(mood === 'happy' || mood === 'excited' || mood === 'proud' || mood === 'shy') && (
         <g fill="#E07A5F" opacity="0.35">

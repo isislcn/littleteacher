@@ -21,6 +21,9 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
   const shop = topic.soundShop;
   const sound = shop.sound;
   const example = shop.cards.find((c) => c.hasSound)?.word ?? '';
+  // Speech voices read "sn" as letter names, so the sound is heard inside real words.
+  const examples = shop.cards.filter((c) => c.hasSound).slice(0, 3).map((c) => c.word);
+  const soundSpeech = `${shop.sayAs ? `${shop.sayAs}… ` : ''}${examples.join('… ')}.`;
   const [phase, setPhase] = useState(0); // 0 listen, 1 say, 2 sort, 3 help
   const [sorted, setSorted] = useState<Sorted>({});
   const [hint, setHint] = useState<string | null>(null);
@@ -49,12 +52,12 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
         <div className="shop__board">
           <div className="shop__sound">
             <div className="shop__big" aria-hidden="true">{sound}</div>
-            <SpeakButton text={`${sound}. ${sound}, as in ${example}.`} onChalk ariaLabel={`Hear the ${sound} sound`} />
+            <SpeakButton text={soundSpeech} onChalk ariaLabel={`Hear the ${sound} sound in words`} />
           </div>
           <div className="shop__main">
             {phase === 0 && (
               <>
-                <p>Listen to the sound <b className="chalk-accent">{sound}</b>. Tap “Hear it” as many times as you like.</p>
+                <p>Listen to the start of each word: <b className="chalk-accent">{examples.join(', ')}</b>. They all begin with <b className="chalk-accent">{sound}</b>. Tap “Hear it” as many times as you like.</p>
                 <button type="button" className="btn btn--chalk btn--big" onClick={() => setPhase(1)}>I heard it</button>
               </>
             )}
@@ -102,7 +105,7 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
       {phase === 3 && (
         <section className="panel">
           <Bubble who={`${friend.name} raises a hand`} face={<StudentFace student={friend} mood={helped ? 'proud' : 'shy'} size={68} />} tint="#E6F0F6">
-            “{shop.mistake.says}” <SpeakButton text={shop.mistake.says} small label="" quiet />
+            “{shop.mistake.says}” <SpeakButton text={shop.mistake.says} small label="" quiet voice={friend.voice} />
           </Bubble>
           {!helped ? (
             <Choices
@@ -123,7 +126,7 @@ export function SoundShop({ topic, onDone, setStep }: LessonProps) {
           ) : (
             <>
               <Bubble who={friend.name} face={<StudentFace student={friend} mood="proud" size={68} />} tint="#E3EEDF">
-                “Oh, I see! Thank you, Teacher.” <SpeakButton text="Oh, I see! Thank you, Teacher." small label="" />
+                “Oh, I see! Thank you, Teacher.” <SpeakButton text="Oh, I see! Thank you, Teacher." small label="" voice={friend.voice} />
               </Bubble>
               <button type="button" className="btn btn--primary btn--big" onClick={onDone}>Finish the lesson</button>
             </>

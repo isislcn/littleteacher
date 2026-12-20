@@ -49,8 +49,8 @@ Read `docs/SPEC.md` (what to build) and `docs/DESIGN.md` (how it looks) before c
 - Keep components small; prefer props over global state where practical.
 
 ## Decisions (round 1, see docs/DECISIONS.md for the full list to review)
-- English variant: British (content, UI copy, voice preference en-GB).
+- English variant: British (content, UI copy, voice preference en-GB). Confirmed by owner.
 - Seasonal topics: Christmas only for now; a neutral "Winter Holidays" week is an open question.
-- Grown-up area: a "sum in words" gate (e.g. "fifteen times four"), no PIN to forget.
+- Grown-up area: a "sum in words" gate (e.g. "fifteen times four"), no PIN to forget. Confirmed by owner.
 - Fonts are self-hosted via @fontsource; a CSP meta tag (build only) blocks all external requests.
 - No microphone use in v1: "record" homework becomes "say it to a grown-up".

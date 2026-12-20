@@ -426,3 +426,4 @@ a.lesson-card:hover { border-color: var(--board); }
   .stamp { padding: 10px 14px; }
 }
 .pager .btn { white-space: nowrap; }
+.topic-board__phrase { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
