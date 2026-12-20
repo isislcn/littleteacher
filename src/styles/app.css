@@ -376,6 +376,10 @@ a.lesson-card:hover { border-color: var(--board); }
   .lesson-grid--phone .lesson-card { padding: 12px; gap: 6px; min-height: 0; }
   .lesson-grid--phone .lesson-card__tile { width: 40px; height: 40px; font-size: 17px; }
   .lesson-grid--phone .lesson-card__name { font-size: 17px; }
+  .spell__slots { gap: 6px; flex-wrap: nowrap; }
+  .spell__slot { width: 38px; height: 52px; font-size: 32px; }
+  .spell__tiles { gap: 8px; }
+  .spell__tile { width: 54px; height: 54px; font-size: 27px; }
   /* five lessons: compact rows (tile on the left), the odd last card spans the width */
   .lesson-grid--phone .lesson-card { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 0; align-items: center; align-content: center; }
   .lesson-grid--phone .lesson-card__tile { grid-row: span 2; }

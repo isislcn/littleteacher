@@ -126,6 +126,8 @@ then match the mockups and spec. Tick, change or strike anything below for round
 46. **Sticker now needs all 5 lessons.** Stickers already earned are kept. Story Time still opens
     after any 2 other lessons.
 47. On phones the five lesson cards are compact rows, so the whole hub still fits without scrolling.
+48. ✅ **Each Spell It set ends with a harder word:** flour, snowman, goggles, violin, blanket
+    (longer words, double letters, or tricky parts like "ou").
 
 ## G. Favicon
 32. **Blackboard favicon:** wooden frame, green board, chalk "Aa" (white A, yellow a), chalk on the ledge.
